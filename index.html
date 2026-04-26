@@ -3,2059 +3,1800 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pehchaan.me — Product Case Study</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>Pehchaan — Ace Your Career</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #06080f;
-    --bg2: #0c1020;
-    --bg3: #111728;
-    --surface: #161e30;
-    --surface2: #1c2640;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --accent: #7c5cfc;
-    --accent2: #4dd9ac;
-    --accent3: #f7a94b;
-    --accent4: #f25a6e;
-    --text: #e8ecf5;
-    --muted: #8896b0;
-    --muted2: #5a6880;
-    --glow: rgba(124,92,252,0.3);
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
 
-    /* Pehchaan UI colors - matching the actual app */
-    --p-bg: #0a0a0f;
-    --p-surface: #12141e;
-    --p-surface2: #1a1d2e;
-    --p-border: rgba(255,255,255,0.08);
-    --p-accent: #5b5ef6;
-    --p-green: #22d3a0;
-    --p-text: #f0f2f8;
-    --p-muted: #7a8299;
-  }
+:root {
+  --bg: #070810;
+  --bg2: #0d0f1c;
+  --surface: #13162a;
+  --surface2: #1a1e35;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.14);
+  --accent: #6c63ff;
+  --accent-glow: rgba(108,99,255,0.35);
+  --green: #00e5a0;
+  --green-dim: rgba(0,229,160,0.15);
+  --amber: #ffb547;
+  --red: #ff5c7a;
+  --text: #eef0fa;
+  --muted: #7a84a3;
+  --muted2: #4a5270;
+}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:3px}
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 48px;
-    background: rgba(6,8,15,0.9);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 20px;
-    color: var(--text);
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-  .nav-badge {
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 16px;
-    border-radius: 50px;
-    font-family: 'Syne', sans-serif;
-  }
+/* ═══ SIDEBAR ═══ */
+.app-shell{display:flex;min-height:100vh}
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 140px 24px 80px;
-    position: relative;
-    overflow: hidden;
-    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -200px; left: 50%; transform: translateX(-50%);
-    width: 900px; height: 900px;
-    background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 65%);
-    pointer-events: none;
-  }
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(124,92,252,0.1);
-    border: 1px solid rgba(124,92,252,0.3);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 6px 16px;
-    border-radius: 50px;
-    margin-bottom: 28px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .hero h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(42px, 6vw, 78px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 24px;
-    max-width: 900px;
-  }
-  .hero h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .hero p {
-    font-size: 18px;
-    color: var(--muted);
-    max-width: 560px;
-    margin-bottom: 44px;
-    font-weight: 300;
-    line-height: 1.7;
-  }
-  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 14px 32px;
-    border-radius: 10px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.25s;
-  }
-  .btn-primary:hover { transform: translateY(-2px); background: #8e6dfd; }
-  .btn-ghost {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border2);
-    padding: 14px 32px;
-    border-radius: 10px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.25s;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.sidebar{
+  width:220px;
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;bottom:0;left:0;
+  z-index:50;
+  padding:0 0 20px;
+  transition:transform 0.3s;
+}
+.sidebar-logo{
+  padding:22px 20px 16px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:12px;
+}
+.logo-mark{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--accent),var(--green));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:#fff;
+  font-family:'Syne',sans-serif;
+  flex-shrink:0;
+}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--text)}
+.logo-text span{color:var(--accent)}
 
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 72px;
-    padding-top: 48px;
-    border-top: 1px solid var(--border);
-    position: relative;
-    z-index: 1;
-  }
-  .stat { text-align: center; }
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--text);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .stat-num span { color: var(--accent2); }
-  .stat-label { font-size: 13px; color: var(--muted2); letter-spacing: 0.04em; }
+.nav-section{padding:0 10px;margin-bottom:4px}
+.nav-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);padding:8px 10px 6px;font-weight:600}
 
-  /* SECTION BASE */
-  .section-wrap { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
-  .section-bg {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 100px 24px;
-  }
-  .section-inner { max-width: 1200px; margin: 0 auto; }
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  cursor:pointer;transition:all 0.2s;
+  font-size:13px;font-weight:500;color:var(--muted);
+  margin-bottom:2px;position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,0.04);color:var(--text)}
+.nav-item.active{
+  background:rgba(108,99,255,0.15);
+  color:var(--accent);
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:20%;bottom:20%;
+  width:3px;background:var(--accent);border-radius:0 3px 3px 0;
+}
+.nav-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.nav-badge{
+  margin-left:auto;background:var(--accent);color:#fff;
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:50px;
+}
+.nav-badge.green{background:var(--green);color:#000}
 
-  .section-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .section-label::before {
-    content: '';
-    display: block;
-    width: 24px; height: 2px;
-    background: var(--accent2);
-  }
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-  .section-desc {
-    color: var(--muted);
-    font-size: 17px;
-    max-width: 560px;
-    line-height: 1.7;
-    margin-bottom: 56px;
-    font-weight: 300;
-  }
+.sidebar-user{
+  margin-top:auto;padding:14px 16px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+}
+.user-avi{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#9b6fff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.user-name{font-size:13px;font-weight:600;color:var(--text)}
+.user-tier{font-size:11px;color:var(--green)}
 
-  /* ============================================================
-     PEHCHAAN MOCKUP SYSTEM
-     Mimics the actual dark app interface (app.pehchaan.me)
-  ============================================================ */
+/* ═══ STREAK BAR (Top) ═══ */
+.streak-topbar{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,181,71,0.1);
+  border:1px solid rgba(255,181,71,0.25);
+  padding:5px 14px;border-radius:50px;
+  font-size:12px;color:var(--amber);font-weight:600;
+  cursor:pointer;
+}
 
-  .mockup-frame {
-    background: var(--p-bg);
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.1);
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
-  }
+/* ═══ MAIN CONTENT ═══ */
+.main{margin-left:220px;min-height:100vh;display:flex;flex-direction:column}
 
-  /* Browser chrome bar */
-  .mockup-chrome {
-    background: #1a1c26;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  .chrome-dots { display: flex; gap: 6px; }
-  .chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
-  .chrome-dot.r { background: #ff5f57; }
-  .chrome-dot.y { background: #febc2e; }
-  .chrome-dot.g { background: #28c840; }
-  .chrome-url {
-    flex: 1;
-    background: rgba(255,255,255,0.06);
-    border-radius: 6px;
-    padding: 4px 12px;
-    font-size: 12px;
-    color: var(--p-muted);
-    font-family: 'Space Mono', monospace;
-    text-align: center;
-  }
+.topbar{
+  height:58px;
+  background:rgba(7,8,16,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;
+  position:sticky;top:0;z-index:40;
+}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text)}
+.topbar-actions{display:flex;align-items:center;gap:12px}
+.topbar-btn{
+  background:rgba(255,255,255,0.06);border:1px solid var(--border2);
+  border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;
+  color:var(--text);cursor:pointer;transition:all 0.2s;
+}
+.topbar-btn:hover{border-color:var(--accent);color:var(--accent)}
+.topbar-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.topbar-btn.primary:hover{background:#7b74ff}
 
-  /* Pehchaan nav inside mockup */
-  .p-nav {
-    background: var(--p-bg);
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--p-border);
-  }
-  .p-nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--p-text);
-  }
-  .p-logo-icon {
-    width: 28px; height: 28px;
-    background: var(--p-accent);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
-  .p-nav-links {
-    display: flex;
-    gap: 4px;
-    background: rgba(255,255,255,0.05);
-    padding: 4px;
-    border-radius: 10px;
-  }
-  .p-nav-link {
-    padding: 6px 16px;
-    border-radius: 7px;
-    font-size: 13px;
-    color: var(--p-muted);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .p-nav-link.active {
-    background: var(--p-surface2);
-    color: var(--p-text);
-  }
+.content{padding:28px;flex:1}
 
-  /* AUDIT CARDS */
-  .audit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .audit-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px 24px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .audit-card:hover { border-color: var(--border2); transform: translateY(-4px); }
-  .audit-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    border-radius: 16px 16px 0 0;
-  }
-  .audit-card.red::before { background: var(--accent4); }
-  .audit-card.yellow::before { background: var(--accent3); }
-  .audit-card.green::before { background: var(--accent2); }
-  .audit-icon {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    margin-bottom: 16px;
-  }
-  .red .audit-icon { background: rgba(242,90,110,0.12); }
-  .yellow .audit-icon { background: rgba(247,169,75,0.12); }
-  .green .audit-icon { background: rgba(77,217,172,0.12); }
-  .audit-card h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .audit-card p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
-  .tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 50px;
-    margin-bottom: 12px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .tag.critical { background: rgba(242,90,110,0.15); color: var(--accent4); }
-  .tag.moderate { background: rgba(247,169,75,0.15); color: var(--accent3); }
-  .tag.opportunity { background: rgba(77,217,172,0.15); color: var(--accent2); }
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none}
+.page.active{display:block}
 
-  /* ---- FEATURE MOCKUP CARDS ---- */
-  .feature-section { margin-bottom: 80px; }
-  .feature-label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-  .feature-badge {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 50px;
-  }
-  .badge-p1 { background: rgba(124,92,252,0.15); color: var(--accent); }
-  .badge-p2 { background: rgba(77,217,172,0.15); color: var(--accent2); }
-  .feature-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-  .feature-desc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.6;
-    max-width: 500px;
-  }
+/* ═══ DASHBOARD ═══ */
+.dashboard-hero{
+  background:linear-gradient(135deg,rgba(108,99,255,0.12) 0%,rgba(0,229,160,0.06) 100%);
+  border:1px solid rgba(108,99,255,0.2);
+  border-radius:20px;
+  padding:32px 36px;
+  margin-bottom:24px;
+  position:relative;
+  overflow:hidden;
+}
+.dashboard-hero::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:240px;height:240px;
+  background:radial-gradient(circle,rgba(108,99,255,0.2),transparent 70%);
+  pointer-events:none;
+}
+.hero-greeting{font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.hero-name{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;
+  color:var(--text);margin-bottom:6px;line-height:1.1;
+}
+.hero-name span{
+  background:linear-gradient(90deg,var(--accent),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.hstat{
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  border-radius:12px;padding:14px 20px;min-width:120px;
+}
+.hstat-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+.hstat-val.green{color:var(--green)}
+.hstat-val.accent{color:var(--accent)}
+.hstat-label{font-size:11px;color:var(--muted);letter-spacing:0.04em}
 
-  .feature-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 32px;
-    align-items: start;
-  }
-  .feature-layout.reverse { direction: rtl; }
-  .feature-layout.reverse > * { direction: ltr; }
-  .feature-layout.full { grid-template-columns: 1fr; }
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.dash-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:22px 20px;cursor:pointer;
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.dash-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.dash-card::after{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;opacity:0.06;
+}
+.dash-card.c1::after{background:var(--accent)}
+.dash-card.c2::after{background:var(--green)}
+.dash-card.c3::after{background:var(--amber)}
+.dash-card.c4::after{background:var(--red)}
+.dash-card.c5::after{background:#00cfff}
+.dash-card.c6::after{background:#ff63a5}
 
-  /* PEHCHAAN APP COMPONENTS */
+.dc-icon{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:14px;
+}
+.dc-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px}
+.dc-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.dc-status{display:flex;align-items:center;justify-content:space-between}
+.dc-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:50px;letter-spacing:0.04em;text-transform:uppercase}
+.badge-prog{background:rgba(108,99,255,0.2);color:var(--accent)}
+.badge-new{background:rgba(0,229,160,0.15);color:var(--green)}
+.badge-hot{background:rgba(255,92,122,0.15);color:var(--red)}
+.dc-progress{height:3px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:10px;overflow:hidden}
+.dc-prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--green))}
 
-  /* Onboarding / Registration */
-  .p-onboard {
-    background: var(--p-bg);
-    padding: 32px;
-    min-height: 340px;
-  }
-  .p-onboard-header { text-align: center; margin-bottom: 28px; }
-  .p-onboard-header h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--p-text);
-    margin-bottom: 6px;
-  }
-  .p-onboard-header p { font-size: 13px; color: var(--p-muted); }
-  .p-steps {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 28px;
-  }
-  .p-step-dot {
-    width: 28px; height: 4px;
-    border-radius: 2px;
-    background: rgba(255,255,255,0.1);
-  }
-  .p-step-dot.active { background: var(--p-accent); }
-  .p-step-dot.done { background: var(--p-green); }
-  .p-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .p-field label {
-    display: block;
-    font-size: 12px;
-    color: var(--p-muted);
-    margin-bottom: 6px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-  }
-  .p-input {
-    width: 100%;
-    background: var(--p-surface2);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 13px;
-    color: var(--p-text);
-    font-family: 'DM Sans', sans-serif;
-  }
-  .p-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .p-chip {
-    padding: 6px 14px;
-    border-radius: 50px;
-    font-size: 12px;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: var(--p-muted);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .p-chip.selected {
-    border-color: var(--p-accent);
-    background: rgba(91,94,246,0.15);
-    color: #9093ff;
-  }
-  .p-btn {
-    width: 100%;
-    background: var(--p-accent);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+.dash-bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
 
-  /* Dashboard */
-  .p-dashboard {
-    background: var(--p-bg);
-    padding: 24px;
-    min-height: 380px;
-  }
-  .p-welcome {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--p-text);
-    margin-bottom: 4px;
-  }
-  .p-welcome span { color: var(--p-green); }
-  .p-subtitle { font-size: 13px; color: var(--p-muted); margin-bottom: 24px; }
-  .p-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-  .p-card {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 12px;
-    padding: 18px 16px;
-    position: relative;
-    overflow: hidden;
-  }
-  .p-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .p-card-title { font-size: 13px; font-weight: 600; color: var(--p-text); }
-  .p-card-badge {
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 50px;
-    font-weight: 600;
-  }
-  .badge-progress { background: rgba(91,94,246,0.2); color: #9093ff; }
-  .badge-new { background: rgba(34,211,160,0.2); color: var(--p-green); }
-  .badge-explored { background: rgba(77,217,172,0.15); color: var(--p-green); }
-  .p-progress-bar {
-    height: 3px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 2px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .p-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--p-accent), var(--p-green));
-    border-radius: 2px;
-  }
-  .p-card-desc { font-size: 11px; color: var(--p-muted); }
-  .p-card-img {
-    width: 100%;
-    height: 80px;
-    background: var(--p-surface2);
-    border-radius: 8px;
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .p-arrow-btn {
-    width: 28px; height: 28px;
-    background: rgba(255,255,255,0.07);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    cursor: pointer;
-    color: var(--p-text);
-  }
+/* ═══ LEADERBOARD PAGE ═══ */
+.lb-hero{
+  background:linear-gradient(135deg,rgba(255,181,71,0.1),rgba(108,99,255,0.08));
+  border:1px solid rgba(255,181,71,0.2);
+  border-radius:20px;padding:28px 32px;margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lb-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800}
+.lb-filters{display:flex;gap:8px}
+.lb-filter{
+  padding:6px 16px;border-radius:50px;font-size:12px;font-weight:600;
+  border:1px solid var(--border2);color:var(--muted);cursor:pointer;transition:all 0.2s;
+}
+.lb-filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.lb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 
-  /* Sidebar (After fix) */
-  .p-with-sidebar {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    min-height: 360px;
-    background: var(--p-bg);
-  }
-  .p-sidebar {
-    background: var(--p-surface);
-    border-right: 1px solid var(--p-border);
-    padding: 16px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-  .p-sidebar-logo {
-    width: 36px; height: 36px;
-    background: var(--p-accent);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    margin-bottom: 12px;
-  }
-  .p-sidebar-icon {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    cursor: pointer;
-    color: var(--p-muted);
-    transition: all 0.2s;
-  }
-  .p-sidebar-icon.active {
-    background: rgba(91,94,246,0.2);
-    color: #9093ff;
-  }
-  .p-sidebar-icon:hover { background: rgba(255,255,255,0.06); }
-  .p-main-content { padding: 24px; overflow: hidden; }
-  .p-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--p-muted);
-    margin-bottom: 16px;
-  }
-  .p-breadcrumb span { color: var(--p-text); font-weight: 500; }
+.lb-podium{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:28px 24px;
+}
+.podium-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:8px}
+.podium-display{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:12px;margin-bottom:24px;
+}
+.podium-user{display:flex;flex-direction:column;align-items:center;gap:8px}
+.podium-avi{
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;font-size:14px;
+  border:2px solid transparent;
+}
+.podium-avi.first{width:52px;height:52px;border-color:var(--amber);font-size:16px}
+.podium-avi.second{width:42px;height:42px;border-color:#a8b5c8}
+.podium-avi.third{width:38px;height:38px;border-color:#cd7c4a;font-size:12px}
+.podium-block{
+  border-radius:8px 8px 0 0;width:70px;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;padding:8px 4px;
+}
+.podium-block.first{height:70px;background:rgba(255,181,71,0.15);border:1px solid rgba(255,181,71,0.3)}
+.podium-block.second{height:50px;background:rgba(168,181,200,0.1);border:1px solid rgba(168,181,200,0.2)}
+.podium-block.third{height:36px;background:rgba(205,124,74,0.1);border:1px solid rgba(205,124,74,0.2)}
+.podium-block .rank{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.podium-name{font-size:11px;font-weight:600;color:var(--text);text-align:center}
+.podium-score{font-size:10px;color:var(--green);font-weight:600}
 
-  /* ATS CV Builder */
-  .p-cv-builder { background: var(--p-bg); padding: 24px; }
-  .p-cv-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .p-cv-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--p-text);
-  }
-  .p-cv-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .p-cv-panel { background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 10px; padding: 16px; }
-  .p-cv-panel h4 { font-size: 12px; font-weight: 600; color: var(--p-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
-  .p-ats-score {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    background: rgba(34,211,160,0.08);
-    border: 1px solid rgba(34,211,160,0.2);
-    border-radius: 8px;
-    margin-bottom: 12px;
-  }
-  .p-ats-ring {
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    border: 3px solid var(--p-green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--p-green);
-    flex-shrink: 0;
-  }
-  .p-ats-label { font-size: 12px; color: var(--p-muted); }
-  .p-ats-label strong { display: block; font-size: 14px; color: var(--p-text); font-weight: 600; margin-bottom: 2px; }
-  .p-keyword-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .p-keyword {
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 50px;
-    background: rgba(91,94,246,0.15);
-    color: #9093ff;
-    border: 1px solid rgba(91,94,246,0.25);
-  }
-  .p-keyword.missing {
-    background: rgba(242,90,110,0.1);
-    color: #f25a6e;
-    border-color: rgba(242,90,110,0.2);
-  }
+.lb-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.lb-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);border-radius:10px;
+  transition:all 0.2s;cursor:pointer;
+}
+.lb-row:hover{border-color:var(--border2);background:rgba(255,255,255,0.05)}
+.lb-row.me{border-color:rgba(108,99,255,0.4);background:rgba(108,99,255,0.08)}
+.lb-rank{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;width:24px;text-align:center;flex-shrink:0}
+.lb-avi{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.lb-info{flex:1;min-width:0}
+.lb-uname{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-ucollege{font-size:11px;color:var(--muted)}
+.lb-pts{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--green);flex-shrink:0}
+.lb-change{font-size:10px;margin-left:4px}
+.lb-change.up{color:var(--green)}
+.lb-change.dn{color:var(--red)}
 
-  /* AI Voice / Interviewer */
-  .p-interview { background: var(--p-bg); padding: 24px; }
-  .p-interviewer-scene {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px;
-    background: var(--p-surface);
-    border-radius: 12px;
-    margin-bottom: 16px;
-    border: 1px solid var(--p-border);
-  }
-  .p-avatar {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #5b5ef6, #22d3a0);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    position: relative;
-  }
-  .p-avatar-ring {
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid rgba(91,94,246,0.5);
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.5; }
-    50% { transform: scale(1.08); opacity: 1; }
-  }
-  .p-avatar-name { font-size: 14px; font-weight: 600; color: var(--p-text); margin-bottom: 4px; }
-  .p-avatar-role { font-size: 12px; color: var(--p-muted); margin-bottom: 12px; }
-  .p-speech-bubble {
-    background: var(--p-surface2);
-    border-radius: 12px;
-    border-top-left-radius: 2px;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: var(--p-text);
-    line-height: 1.6;
-    position: relative;
-    max-width: 100%;
-  }
-  .p-wave {
-    display: flex;
-    gap: 3px;
-    align-items: flex-end;
-    height: 24px;
-    margin-top: 12px;
-  }
-  .p-wave-bar {
-    width: 3px;
-    background: var(--p-accent);
-    border-radius: 2px;
-    animation: wave 1.2s ease-in-out infinite;
-  }
-  .p-wave-bar:nth-child(2) { animation-delay: 0.1s; }
-  .p-wave-bar:nth-child(3) { animation-delay: 0.2s; }
-  .p-wave-bar:nth-child(4) { animation-delay: 0.3s; }
-  .p-wave-bar:nth-child(5) { animation-delay: 0.2s; }
-  .p-wave-bar:nth-child(6) { animation-delay: 0.1s; }
-  @keyframes wave {
-    0%, 100% { height: 6px; }
-    50% { height: 20px; }
-  }
-  .p-answer-box {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    font-size: 13px;
-    color: var(--p-muted);
-    margin-bottom: 12px;
-  }
-  .p-controls { display: flex; gap: 10px; }
-  .p-ctrl-btn {
-    flex: 1;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .p-ctrl-btn.primary { background: var(--p-accent); color: #fff; }
-  .p-ctrl-btn.ghost { background: var(--p-surface2); color: var(--p-text); }
+.lb-right-col{display:flex;flex-direction:column;gap:18px}
+.my-rank-card{
+  background:linear-gradient(135deg,rgba(108,99,255,0.15),rgba(0,229,160,0.08));
+  border:1px solid rgba(108,99,255,0.3);border-radius:20px;padding:24px;
+}
+.mr-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.mr-rank{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+.mr-rank span{font-size:20px;color:var(--muted)}
+.mr-score{font-size:13px;color:var(--green);font-weight:600;margin-bottom:16px}
+.progress-to-next{font-size:12px;color:var(--muted);margin-bottom:8px}
+.pbar{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:3px}
 
-  /* MCQ / Choice format */
-  .p-mcq { background: var(--p-bg); padding: 24px; }
-  .p-question {
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--p-text);
-    margin-bottom: 20px;
-    line-height: 1.4;
-  }
-  .p-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-  .p-option {
-    padding: 14px 16px;
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    font-size: 13px;
-    color: var(--p-text);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: all 0.2s;
-  }
-  .p-option:hover { border-color: rgba(91,94,246,0.4); background: rgba(91,94,246,0.06); }
-  .p-option.selected { border-color: var(--p-accent); background: rgba(91,94,246,0.12); }
-  .p-option-letter {
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.07);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .p-option.selected .p-option-letter { background: var(--p-accent); color: #fff; }
-  .p-progress-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--p-muted);
-    margin-bottom: 8px;
-  }
+/* ═══ AI TUTOR / CHAT ═══ */
+.chat-shell{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:0;height:calc(100vh - 110px);
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+.chat-sidebar{
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+}
+.cs-header{
+  padding:20px 18px 16px;border-bottom:1px solid var(--border);
+}
+.cs-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:12px}
+.cs-search{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+.cs-search::placeholder{color:var(--muted2)}
+.chat-topics{flex:1;overflow-y:auto;padding:12px 10px}
+.topic-item{
+  padding:10px 12px;border-radius:10px;cursor:pointer;
+  transition:all 0.2s;margin-bottom:4px;
+}
+.topic-item:hover{background:rgba(255,255,255,0.04)}
+.topic-item.active{background:rgba(108,99,255,0.15)}
+.topic-icon{font-size:18px;margin-bottom:4px}
+.topic-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.topic-desc{font-size:11px;color:var(--muted)}
+.topic-prog{height:2px;background:rgba(255,255,255,0.08);border-radius:1px;margin-top:8px;overflow:hidden}
+.topic-prog-fill{height:100%;background:var(--accent);border-radius:1px}
 
-  /* Streak / Habit */
-  .p-streak { background: var(--p-bg); padding: 24px; }
-  .p-streak-card {
-    background: linear-gradient(135deg, rgba(91,94,246,0.2), rgba(34,211,160,0.1));
-    border: 1px solid rgba(91,94,246,0.3);
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .p-streak-fire {
-    font-size: 40px;
-    line-height: 1;
-  }
-  .p-streak-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 36px;
-    font-weight: 800;
-    color: var(--p-text);
-    line-height: 1;
-  }
-  .p-streak-label { font-size: 12px; color: var(--p-muted); margin-top: 4px; }
-  .p-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; }
-  .p-day-dot {
-    aspect-ratio: 1;
-    border-radius: 6px;
-    background: rgba(255,255,255,0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    color: var(--p-muted);
-    flex-direction: column;
-    gap: 3px;
-  }
-  .p-day-dot.done { background: rgba(34,211,160,0.2); color: var(--p-green); }
-  .p-day-dot.today { background: rgba(91,94,246,0.25); color: #9093ff; border: 1px solid rgba(91,94,246,0.4); }
-  .p-day-name { font-size: 9px; letter-spacing: 0.03em; }
-  .p-wotd {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    padding: 16px;
-  }
-  .p-wotd-label { font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
-  .p-wotd-word {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--p-text);
-    margin-bottom: 4px;
-  }
-  .p-wotd-pos { font-size: 11px; color: var(--p-accent); font-style: italic; margin-bottom: 6px; }
-  .p-wotd-def { font-size: 12px; color: var(--p-muted); line-height: 1.5; }
+.chat-main{display:flex;flex-direction:column}
+.chat-header{
+  padding:16px 22px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;
+}
+.chat-ai-avi{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;position:relative;flex-shrink:0;
+}
+.chat-ai-avi::after{
+  content:'';position:absolute;bottom:1px;right:1px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--green);border:2px solid var(--surface);
+}
+.chat-ai-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.chat-ai-status{font-size:11px;color:var(--green)}
+.chat-messages{
+  flex:1;overflow-y:auto;padding:20px 22px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.msg{display:flex;gap:12px;align-items:flex-start;max-width:85%}
+.msg.user{flex-direction:row-reverse;align-self:flex-end}
+.msg-avi{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.msg-avi.ai{background:linear-gradient(135deg,var(--accent),var(--green));font-size:16px}
+.msg-avi.user{background:linear-gradient(135deg,#9b6fff,var(--accent))}
+.msg-bubble{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;border-top-left-radius:4px;
+  padding:12px 16px;font-size:13px;line-height:1.65;color:var(--text);
+}
+.msg.user .msg-bubble{
+  background:rgba(108,99,255,0.2);border-color:rgba(108,99,255,0.3);
+  border-radius:16px;border-top-right-radius:4px;
+}
+.msg-bubble strong{color:var(--accent);font-weight:600}
+.msg-bubble .highlight{
+  background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.2);
+  border-radius:8px;padding:8px 12px;margin-top:10px;
+  font-size:12px;color:var(--green);
+}
+.msg-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg-option{
+  padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;
+  border:1px solid var(--border2);color:var(--text);cursor:pointer;
+  transition:all 0.2s;background:var(--bg2);
+}
+.msg-option:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,0.1)}
+.msg-time{font-size:10px;color:var(--muted2);margin-top:4px;padding:0 4px}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:4px 0}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdot 1.4s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-6px);opacity:1}}
 
-  /* Leaderboard */
-  .p-leaderboard { background: var(--p-bg); padding: 24px; }
-  .p-lb-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .p-lb-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--p-text);
-  }
-  .p-lb-tab {
-    font-size: 12px;
-    color: var(--p-muted);
-    background: var(--p-surface2);
-    padding: 4px 12px;
-    border-radius: 50px;
-  }
-  .p-lb-rows { display: flex; flex-direction: column; gap: 8px; }
-  .p-lb-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    transition: all 0.2s;
-  }
-  .p-lb-row.me { border-color: rgba(91,94,246,0.4); background: rgba(91,94,246,0.08); }
-  .p-lb-rank {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--p-muted);
-    width: 24px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-  .p-lb-rank.gold { color: #f7a94b; }
-  .p-lb-rank.silver { color: #a0aec0; }
-  .p-lb-rank.bronze { color: #cd7c4a; }
-  .p-lb-avatar {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .p-lb-name { font-size: 13px; font-weight: 500; color: var(--p-text); flex: 1; }
-  .p-lb-college { font-size: 11px; color: var(--p-muted); }
-  .p-lb-score {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--p-green);
-  }
-  .p-lb-pts { font-size: 10px; color: var(--p-muted); margin-left: 2px; }
+.chat-input-area{
+  padding:16px 20px;border-top:1px solid var(--border);
+  display:flex;gap:10px;align-items:flex-end;
+}
+.chat-input{
+  flex:1;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;padding:12px 16px;font-size:13px;color:var(--text);
+  font-family:'DM Sans',sans-serif;resize:none;outline:none;
+  transition:border-color 0.2s;max-height:100px;overflow-y:auto;
+}
+.chat-input:focus{border-color:var(--accent)}
+.chat-input::placeholder{color:var(--muted2)}
+.chat-send{
+  width:40px;height:40px;border-radius:10px;background:var(--accent);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:all 0.2s;flex-shrink:0;
+}
+.chat-send:hover{background:#7b74ff;transform:scale(1.05)}
 
-  /* Social Circle */
-  .p-social { background: var(--p-bg); padding: 24px; }
-  .p-feed { display: flex; flex-direction: column; gap: 12px; }
-  .p-post {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 12px;
-    padding: 16px;
-  }
-  .p-post-header { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
-  .p-user-avatar {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .p-user-name { font-size: 13px; font-weight: 600; color: var(--p-text); }
-  .p-user-meta { font-size: 11px; color: var(--p-muted); }
-  .p-post-content { font-size: 13px; color: var(--p-muted); line-height: 1.6; margin-bottom: 12px; }
-  .p-post-highlight {
-    background: rgba(91,94,246,0.1);
-    border: 1px solid rgba(91,94,246,0.2);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 12px;
-    color: #9093ff;
-    margin-bottom: 12px;
-  }
-  .p-post-actions { display: flex; gap: 16px; }
-  .p-post-action { font-size: 12px; color: var(--p-muted); display: flex; align-items: center; gap: 5px; cursor: pointer; }
+/* ═══ AI INTERVIEW ═══ */
+.interview-shell{
+  display:grid;grid-template-columns:1fr 380px;
+  gap:18px;min-height:calc(100vh - 110px);
+}
+.interview-main{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+}
+.interview-stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:40px;background:radial-gradient(ellipse at 50% 0%,rgba(108,99,255,0.08),transparent 60%);
+  position:relative;
+}
+.interview-live-badge{
+  position:absolute;top:20px;left:20px;
+  background:rgba(255,92,122,0.15);border:1px solid rgba(255,92,122,0.3);
+  color:var(--red);font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;
+  display:flex;align-items:center;gap:6px;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.interview-timer{
+  position:absolute;top:20px;right:20px;
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--amber);
+}
+.ai-interviewer{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  margin-bottom:32px;
+}
+.ai-avatar-wrap{position:relative;margin-bottom:20px}
+.ai-avatar-circle{
+  width:96px;height:96px;border-radius:50%;
+  background:linear-gradient(135deg,#6c63ff,#00e5a0);
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  position:relative;z-index:1;
+}
+.ai-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(108,99,255,0.4);
+  animation:pulse-ring 2s ease-in-out infinite;
+}
+.ai-ring2{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(108,99,255,0.15);animation:pulse-ring 2s ease-in-out infinite 0.5s}
+@keyframes pulse-ring{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.04);opacity:1}}
+.ai-name-tag{
+  background:rgba(255,255,255,0.06);border:1px solid var(--border2);
+  border-radius:50px;padding:5px 16px;font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;
+}
+.ai-role{font-size:11px;color:var(--muted)}
+.question-bubble{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:16px;padding:18px 22px;max-width:500px;text-align:center;
+  font-size:14px;line-height:1.65;color:var(--text);
+  position:relative;margin-bottom:24px;
+}
+.question-bubble::before{
+  content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;background:var(--surface2);
+  border-left:1px solid var(--border2);border-top:1px solid var(--border2);
+  transform:translateX(-50%) rotate(45deg);
+}
+.wave-bar-row{display:flex;gap:4px;align-items:flex-end;height:32px}
+.wb{width:4px;border-radius:2px;background:var(--accent);animation:wave-anim 1.2s ease-in-out infinite}
+.wb:nth-child(1){animation-delay:0s;height:8px}
+.wb:nth-child(2){animation-delay:0.1s;height:16px}
+.wb:nth-child(3){animation-delay:0.2s;height:24px}
+.wb:nth-child(4){animation-delay:0.3s;height:20px}
+.wb:nth-child(5){animation-delay:0.2s;height:28px}
+.wb:nth-child(6){animation-delay:0.1s;height:18px}
+.wb:nth-child(7){animation-delay:0s;height:10px}
+@keyframes wave-anim{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
 
-  /* Aptitude Module */
-  .p-aptitude { background: var(--p-bg); padding: 24px; }
-  .p-module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-  .p-module-card {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    padding: 14px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .p-module-card:hover { border-color: rgba(91,94,246,0.4); }
-  .p-module-card.active { border-color: var(--p-accent); background: rgba(91,94,246,0.1); }
-  .p-module-icon { font-size: 24px; margin-bottom: 8px; }
-  .p-module-name { font-size: 12px; font-weight: 600; color: var(--p-text); margin-bottom: 4px; }
-  .p-module-count { font-size: 11px; color: var(--p-muted); }
-  .p-mock-test {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    padding: 16px;
-  }
-  .p-test-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .p-test-title { font-size: 14px; font-weight: 600; color: var(--p-text); }
-  .p-timer { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--accent3); }
+.interview-controls{
+  padding:20px 24px;border-top:1px solid var(--border);
+  display:flex;gap:10px;
+}
+.iv-ctrl{
+  flex:1;padding:11px;border-radius:10px;font-family:'Syne',sans-serif;
+  font-weight:700;font-size:13px;cursor:pointer;border:none;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;
+}
+.iv-ctrl.ghost{background:rgba(255,255,255,0.06);color:var(--text)}
+.iv-ctrl.ghost:hover{background:rgba(255,255,255,0.1)}
+.iv-ctrl.primary{background:var(--accent);color:#fff}
+.iv-ctrl.primary:hover{background:#7b74ff}
+.iv-ctrl.danger{background:rgba(255,92,122,0.15);color:var(--red);border:1px solid rgba(255,92,122,0.3)}
 
-  /* ROADMAP */
-  .roadmap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px; }
-  .phase-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px 32px;
-  }
-  .phase-badge {
-    font-family: 'Syne', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 5px 14px;
-    border-radius: 50px;
-    margin-bottom: 20px;
-    display: inline-block;
-  }
-  .p1 .phase-badge { background: rgba(124,92,252,0.15); color: var(--accent); }
-  .p2 .phase-badge { background: rgba(77,217,172,0.15); color: var(--accent2); }
-  .phase-card h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .phase-timeline { font-size: 13px; color: var(--muted2); margin-bottom: 24px; font-style: italic; }
-  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .feature-list li {
-    display: flex; align-items: flex-start; gap: 10px;
-    font-size: 13px; color: var(--muted); line-height: 1.5;
-  }
-  .feature-list li::before {
-    content: '→'; color: var(--accent);
-    font-weight: 700; flex-shrink: 0; margin-top: 2px;
-  }
-  .p2 .feature-list li::before { color: var(--accent2); }
-  .feature-list strong { color: var(--text); font-weight: 500; }
+.interview-panel{display:flex;flex-direction:column;gap:16px}
+.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+.pc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+.score-ring{
+  display:flex;align-items:center;gap:16px;
+  padding:14px;background:rgba(0,229,160,0.06);
+  border:1px solid rgba(0,229,160,0.15);border-radius:10px;margin-bottom:12px;
+}
+.ring-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:conic-gradient(var(--green) calc(var(--pct,78)*3.6deg),rgba(255,255,255,0.07) 0);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--green);
+}
+.ring-info{font-size:12px;color:var(--muted);line-height:1.5}
+.ring-info strong{display:block;font-size:15px;color:var(--text);margin-bottom:2px}
+.feedback-item{
+  display:flex;gap:10px;padding:10px 0;
+  border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);
+}
+.feedback-item:last-child{border-bottom:none}
+.fi-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.fi-icon.good{background:rgba(0,229,160,0.15);color:var(--green)}
+.fi-icon.warn{background:rgba(255,181,71,0.15);color:var(--amber)}
+.question-list{display:flex;flex-direction:column;gap:8px}
+.ql-item{
+  padding:10px 12px;border-radius:8px;cursor:pointer;font-size:12px;
+  transition:all 0.2s;border:1px solid var(--border);color:var(--muted);
+}
+.ql-item:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,0.06)}
+.ql-item.current{border-color:var(--accent);background:rgba(108,99,255,0.1);color:var(--accent)}
+.ql-item.done{border-color:rgba(0,229,160,0.2);color:var(--green)}
 
-  /* PRICING */
-  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .pricing-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px 28px;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s;
-  }
-  .pricing-card:hover { transform: translateY(-6px); }
-  .pricing-card.featured {
-    background: linear-gradient(145deg, rgba(124,92,252,0.12) 0%, rgba(77,217,172,0.06) 100%);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent), 0 24px 64px rgba(124,92,252,0.2);
-  }
-  .pricing-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 16px; }
-  .featured .pricing-label { color: var(--accent); }
-  .pricing-price { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; margin-bottom: 6px; line-height: 1; }
-  .pricing-price sub { font-size: 16px; font-weight: 400; color: var(--muted); vertical-align: baseline; font-family: 'DM Sans', sans-serif; }
-  .pricing-segment { font-size: 13px; color: var(--muted2); margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .pricing-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
-  .pricing-features li::before {
-    content: '✓';
-    width: 20px; height: 20px;
-    background: rgba(77,217,172,0.12);
-    color: var(--accent2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .pricing-cta {
-    margin-top: 28px;
-    width: 100%;
-    padding: 13px;
-    border-radius: 10px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    border: 1px solid var(--border2);
-    background: transparent;
-    color: var(--text);
-    transition: all 0.25s;
-  }
-  .pricing-cta:hover { border-color: var(--accent); color: var(--accent); }
-  .featured .pricing-cta { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* ═══ SOCIAL CIRCLE ═══ */
+.social-layout{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.feed-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;transition:all 0.2s}
+.feed-card:hover{border-color:var(--border2)}
+.post-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.post-avi{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.post-meta{flex:1}
+.post-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.post-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px}
+.post-time{font-size:11px;color:var(--muted2)}
+.post-streak{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--amber);font-weight:600}
+.post-body{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.post-highlight{
+  background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);
+  border-radius:10px;padding:12px 14px;margin-bottom:12px;
+}
+.ph-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.ph-scores{display:flex;gap:16px;flex-wrap:wrap}
+.ph-score{font-size:12px;color:var(--text)}
+.ph-score span{color:var(--green);font-weight:700}
+.post-actions{display:flex;gap:20px}
+.post-action{font-size:12px;color:var(--muted2);display:flex;align-items:center;gap:5px;cursor:pointer;transition:color 0.2s}
+.post-action:hover{color:var(--accent)}
+.post-action.liked{color:var(--red)}
+.new-post-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:18px;margin-bottom:14px;
+}
+.npb-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.npb-input{
+  flex:1;background:var(--bg2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text);
+  font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;
+}
+.npb-input:focus{border-color:var(--accent)}
+.npb-actions{display:flex;gap:8px;justify-content:flex-end}
+.npb-btn{padding:7px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all 0.2s}
+.npb-btn.primary{background:var(--accent);color:#fff}
+.npb-btn.ghost{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
 
-  /* GTM */
-  .gtm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-  .gtm-visual {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px 32px;
-  }
-  .gtm-visual h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 28px; }
-  .funnel { display: flex; flex-direction: column; gap: 0; }
-  .funnel-step {
-    position: relative;
-    padding: 14px 20px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 8px;
-    margin-bottom: 4px;
-  }
-  .funnel-step .step-num { font-size: 10px; opacity: 0.7; display: block; margin-bottom: 3px; font-family: 'Syne', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
-  .f1 { background: rgba(124,92,252,0.2); color: #b09afe; width: 100%; }
-  .f2 { background: rgba(124,92,252,0.16); color: #b09afe; width: 85%; margin: 0 auto; }
-  .f3 { background: rgba(124,92,252,0.12); color: #b09afe; width: 68%; margin: 0 auto; }
-  .f4 { background: rgba(77,217,172,0.18); color: var(--accent2); width: 50%; margin: 0 auto; }
-  .f5 { background: rgba(77,217,172,0.24); color: var(--accent2); width: 35%; margin: 0 auto; font-weight: 700; }
-  .gtm-points { display: flex; flex-direction: column; gap: 16px; }
-  .gtm-point {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-  }
-  .gtm-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-  .gtm-point h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
-  .gtm-point p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.social-sidebar{display:flex;flex-direction:column;gap:14px}
+.ss-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.ss-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px}
+.trending-item{
+  display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);
+  cursor:pointer;font-size:12px;color:var(--muted);transition:color 0.2s;
+}
+.trending-item:last-child{border-bottom:none}
+.trending-item:hover{color:var(--text)}
+.trending-num{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--border2);width:24px;flex-shrink:0;line-height:1.2}
 
-  /* NEXT STEPS */
-  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .step-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px 28px;
-    position: relative;
-    overflow: hidden;
-  }
-  .step-card::before {
-    content: attr(data-step);
-    position: absolute;
-    top: -10px; right: 16px;
-    font-family: 'Syne', sans-serif;
-    font-size: 72px;
-    font-weight: 800;
-    color: var(--border);
-    line-height: 1;
-    pointer-events: none;
-  }
-  .step-card h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-  .step-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+/* ═══ CV BUILDER ═══ */
+.cv-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:calc(100vh - 110px)}
+.cv-editor{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;overflow-y:auto}
+.cv-preview{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.cv-preview-header{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface2);
+}
+.cv-preview-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.ats-score-pill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.25);
+  border-radius:50px;padding:5px 14px;
+}
+.ats-num{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--green)}
+.ats-label{font-size:11px;color:var(--green)}
+.cv-doc{padding:24px;min-height:400px}
+.cv-doc-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:2px}
+.cv-doc-role{font-size:13px;color:var(--accent);margin-bottom:8px}
+.cv-doc-contact{font-size:11px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cv-section-title{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--accent);border-bottom:1px solid rgba(108,99,255,0.3);
+  padding-bottom:5px;margin-bottom:10px;
+}
+.cv-item{margin-bottom:12px}
+.cv-item-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.cv-item-title{font-size:13px;font-weight:600;color:var(--text)}
+.cv-item-date{font-size:11px;color:var(--muted2)}
+.cv-item-sub{font-size:12px;color:var(--accent);margin-bottom:5px}
+.cv-item-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.cv-skills-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.cv-skill{font-size:11px;background:rgba(108,99,255,0.15);color:#9b8fff;padding:3px 10px;border-radius:50px;border:1px solid rgba(108,99,255,0.2)}
+.cv-keyword-missing{background:rgba(255,92,122,0.12);color:var(--red);border-color:rgba(255,92,122,0.2)}
 
-  /* FOOTER */
-  footer {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    padding: 48px 24px;
-    text-align: center;
-  }
-  footer p { color: var(--muted2); font-size: 14px; margin-top: 8px; }
-  .footer-logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-  .footer-logo span { color: var(--accent); }
+.cv-field{margin-bottom:16px}
+.cv-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+.cv-input{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);
+  font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;
+}
+.cv-input:focus{border-color:var(--accent)}
+.keyword-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kw-tag{font-size:11px;padding:3px 10px;border-radius:50px;border:1px solid;}
+.kw-tag.match{background:rgba(0,229,160,0.1);color:var(--green);border-color:rgba(0,229,160,0.25)}
+.kw-tag.miss{background:rgba(255,92,122,0.1);color:var(--red);border-color:rgba(255,92,122,0.25)}
+.ats-tips{margin-top:14px}
+.ats-tip{
+  display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+}
+.ats-tip:last-child{border-bottom:none}
+.ats-tip .tip-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px}
+.tip-icon.good{background:rgba(0,229,160,0.2);color:var(--green)}
+.tip-icon.warn{background:rgba(255,181,71,0.2);color:var(--amber)}
 
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+/* ═══ MOCK TEST ═══ */
+.test-layout{display:grid;grid-template-columns:1fr 280px;gap:18px}
+.test-main{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;overflow:hidden}
+.test-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border);
+}
+.test-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.test-timer-box{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,181,71,0.1);border:1px solid rgba(255,181,71,0.25);
+  border-radius:10px;padding:8px 16px;
+}
+.timer-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--amber)}
+.q-num{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.q-text{font-size:16px;color:var(--text);line-height:1.6;margin-bottom:24px;font-weight:500}
+.q-options{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.q-option{
+  display:flex;gap:14px;align-items:center;
+  padding:14px 16px;background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);border-radius:12px;
+  cursor:pointer;transition:all 0.2s;font-size:14px;color:var(--text);
+}
+.q-option:hover{border-color:rgba(108,99,255,0.4);background:rgba(108,99,255,0.05)}
+.q-option.selected{border-color:var(--accent);background:rgba(108,99,255,0.12)}
+.q-option.correct{border-color:var(--green);background:rgba(0,229,160,0.08);color:var(--green)}
+.q-option.wrong{border-color:var(--red);background:rgba(255,92,122,0.08);color:var(--red)}
+.q-letter{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,0.07);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.q-option.selected .q-letter{background:var(--accent);color:#fff}
+.q-option.correct .q-letter{background:var(--green);color:#000}
+.q-option.wrong .q-letter{background:var(--red);color:#fff}
+.q-nav{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.q-nav-btn{
+  padding:10px 24px;border-radius:10px;font-family:'Syne',sans-serif;
+  font-weight:700;font-size:13px;cursor:pointer;border:none;transition:all 0.2s;
+}
+.q-nav-btn.ghost{background:var(--surface2);color:var(--text)}
+.q-nav-btn.ghost:hover{background:rgba(255,255,255,0.1)}
+.q-nav-btn.primary{background:var(--accent);color:#fff}
+.q-nav-btn.primary:hover{background:#7b74ff}
+.q-progress-text{font-size:12px;color:var(--muted)}
+.test-sidebar{display:flex;flex-direction:column;gap:14px}
+.ts-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.ts-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.q-dot{
+  aspect-ratio:1;border-radius:6px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;
+  color:var(--muted);
+}
+.q-dot.current{border-color:var(--accent);background:var(--accent);color:#fff}
+.q-dot.answered{border-color:rgba(0,229,160,0.4);background:rgba(0,229,160,0.15);color:var(--green)}
+.q-dot.skipped{border-color:rgba(255,181,71,0.4);background:rgba(255,181,71,0.1);color:var(--amber)}
+.score-preview{text-align:center;padding:16px;background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:12px}
+.sp-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--text)}
+.sp-sub{font-size:12px;color:var(--muted)}
+.sp-breakdown{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.spb-row{display:flex;justify-content:space-between;font-size:12px}
+.spb-label{color:var(--muted)}
+.spb-val.green{color:var(--green)}
+.spb-val.red{color:var(--red)}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero > * { animation: fadeUp 0.6s ease both; }
-  .hero-eyebrow { animation-delay: 0.1s; }
-  .hero h1 { animation-delay: 0.2s; }
-  .hero p { animation-delay: 0.3s; }
-  .hero-ctas { animation-delay: 0.4s; }
-  .hero-stats { animation-delay: 0.5s; }
+/* ═══ MINI CARDS / UTILITY ═══ */
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.sh-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.sh-link{font-size:12px;color:var(--accent);cursor:pointer;font-weight:600}
+.sh-link:hover{color:#9b8fff}
 
-  @media (max-width: 900px) {
-    nav { padding: 16px 20px; }
-    .nav-links { display: none; }
-    .hero-stats { flex-wrap: wrap; gap: 24px; justify-content: center; }
-    .audit-grid, .roadmap-grid, .pricing-grid, .steps-grid { grid-template-columns: 1fr; }
-    .gtm-grid { grid-template-columns: 1fr; }
-    .feature-layout { grid-template-columns: 1fr; }
-    .feature-layout.reverse { direction: ltr; }
-    .p-cards-grid, .p-cv-layout, .p-module-grid { grid-template-columns: 1fr 1fr; }
-  }
+.mini-list{display:flex;flex-direction:column;gap:8px}
+.mini-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);border-radius:10px;font-size:12px;
+}
+.mini-icon{font-size:16px;width:28px;text-align:center}
+.mini-text{flex:1;color:var(--muted)}
+.mini-text strong{color:var(--text);display:block;margin-bottom:1px;font-size:13px}
+.mini-action{font-size:11px;color:var(--accent);font-weight:600;cursor:pointer}
+
+/* daily challenge pill */
+.challenge-pill{
+  background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(0,229,160,0.1));
+  border:1px solid rgba(108,99,255,0.3);border-radius:14px;
+  padding:18px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:all 0.25s;margin-top:8px;
+}
+.challenge-pill:hover{border-color:var(--accent);box-shadow:0 0 0 1px rgba(108,99,255,0.2)}
+.cp-icon{font-size:28px;flex-shrink:0}
+.cp-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.cp-desc{font-size:12px;color:var(--muted)}
+.cp-arrow{margin-left:auto;font-size:20px;color:var(--accent)}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:fadeIn 0.3s ease}
+.msg{animation:fadeIn 0.25s ease}
+
+/* Notification dot */
+.notif-dot{
+  position:absolute;top:6px;right:6px;
+  width:7px;height:7px;border-radius:50%;background:var(--red);
+  border:1.5px solid var(--bg2);
+}
 </style>
 </head>
 <body>
+<div class="app-shell">
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">🎯 <span>Pehchaan</span>.me</a>
-  <ul class="nav-links">
-    <li><a href="#audit">Audit</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#gtm">GTM</a></li>
-  </ul>
-  <span class="nav-badge">Case Study</span>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-eyebrow">Product Strategy · 2026</div>
-  <h1>Reimagining <em>Pehchaan.me</em><br>for Scale & Conversion</h1>
-  <p>A strategic product audit with live UI mockups, a phased feature roadmap, and a revised freemium model to grow from Tier 3 to Tier 1 users.</p>
-  <div class="hero-ctas">
-    <a href="#audit" class="btn-primary">Explore Insights ↓</a>
-    <a href="#roadmap" class="btn-ghost">View Roadmap</a>
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">P</div>
+    <div class="logo-text"><span>Pehchaan</span>.me</div>
   </div>
-  <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">3<span>x</span></div>
-      <div class="stat-label">Conversion Potential</div>
+
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <div class="nav-item active" onclick="showPage('dashboard')">
+      <div class="nav-icon">⚡</div> Dashboard
     </div>
-    <div class="stat">
-      <div class="stat-num">90<span>d</span></div>
-      <div class="stat-label">Phase 1 Timeline</div>
+    <div class="nav-item" onclick="showPage('tutor')">
+      <div class="nav-icon">🤖</div> AI Tutor
+      <span class="nav-badge">3</span>
     </div>
-    <div class="stat">
-      <div class="stat-num">3</div>
-      <div class="stat-label">Pricing Tiers</div>
+    <div class="nav-item" onclick="showPage('interview')">
+      <div class="nav-icon">🎤</div> Interview Prep
     </div>
-    <div class="stat">
-      <div class="stat-num">₹200</div>
-      <div class="stat-label">Target CAC</div>
+    <div class="nav-item" onclick="showPage('mocktest')">
+      <div class="nav-icon">📝</div> Mock Tests
+      <span class="nav-badge green">Live</span>
     </div>
   </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Tools</div>
+    <div class="nav-item" onclick="showPage('cvbuilder')">
+      <div class="nav-icon">📄</div> CV Builder
+    </div>
+    <div class="nav-item" onclick="showPage('leaderboard')">
+      <div class="nav-icon">🏆</div> Leaderboard
+    </div>
+    <div class="nav-item" onclick="showPage('social')">
+      <div class="nav-icon" style="position:relative">👥<div class="notif-dot"></div></div> Social Circle
+    </div>
+  </div>
+
+  <div class="sidebar-user" onclick="showPage('dashboard')">
+    <div class="user-avi">AM</div>
+    <div>
+      <div class="user-name">Aman Mishra</div>
+      <div class="user-tier">⭐ Freemium</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-actions">
+      <div class="streak-topbar" onclick="showPage('dashboard')">🔥 14 Day Streak</div>
+      <button class="topbar-btn">🔔</button>
+      <button class="topbar-btn primary" onclick="showPage('interview')">Start Practice</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ════════ DASHBOARD ════════ -->
+    <div id="page-dashboard" class="page active">
+      <div class="dashboard-hero">
+        <div class="hero-greeting">👋 Good morning,</div>
+        <div class="hero-name">Welcome back, <span>Aman Mishra</span></div>
+        <div class="hero-sub">You're on a 14-day streak — keep pushing. Top 4% of your college batch.</div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-val" style="color:var(--amber)">🔥 14</div>
+            <div class="hstat-label">Day Streak</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-val green">2,840</div>
+            <div class="hstat-label">Total Points</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-val accent">#4</div>
+            <div class="hstat-label">College Rank</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-val">87%</div>
+            <div class="hstat-label">CV ATS Score</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-val green">12</div>
+            <div class="hstat-label">Mock Interviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card c1" onclick="showPage('tutor')">
+          <div class="dc-icon" style="background:rgba(108,99,255,0.15)">🤖</div>
+          <div class="dc-title">AI Tutor</div>
+          <div class="dc-desc">Continue your Customer Support module. 3 new lessons available.</div>
+          <div class="dc-status">
+            <span class="dc-badge badge-prog">In Progress</span>
+            <span style="font-size:12px;color:var(--muted)">60% done</span>
+          </div>
+          <div class="dc-progress"><div class="dc-prog-fill" style="width:60%"></div></div>
+        </div>
+        <div class="dash-card c2" onclick="showPage('interview')">
+          <div class="dc-icon" style="background:rgba(0,229,160,0.12)">🎤</div>
+          <div class="dc-title">AI Interview Prep</div>
+          <div class="dc-desc">Priya (Senior PM) is ready. Practice your "Tell me about yourself."</div>
+          <div class="dc-status">
+            <span class="dc-badge badge-new">Start Now</span>
+            <span style="font-size:12px;color:var(--muted)">PM Track</span>
+          </div>
+          <div class="dc-progress"><div class="dc-prog-fill" style="width:35%;background:linear-gradient(90deg,var(--green),#00cfff)"></div></div>
+        </div>
+        <div class="dash-card c3" onclick="showPage('mocktest')">
+          <div class="dc-icon" style="background:rgba(255,181,71,0.12)">📝</div>
+          <div class="dc-title">Mock Test</div>
+          <div class="dc-desc">Quantitative Aptitude — 25 questions. Company: TCS Pattern.</div>
+          <div class="dc-status">
+            <span class="dc-badge badge-hot">Hot 🔥</span>
+            <span style="font-size:12px;color:var(--muted)">30 min</span>
+          </div>
+          <div class="dc-progress"><div class="dc-prog-fill" style="width:0%;background:linear-gradient(90deg,var(--amber),var(--red))"></div></div>
+        </div>
+        <div class="dash-card c4" onclick="showPage('cvbuilder')">
+          <div class="dc-icon" style="background:rgba(255,92,122,0.12)">📄</div>
+          <div class="dc-title">CV Builder</div>
+          <div class="dc-desc">ATS score is 87% — add "Stakeholder Management" to hit 94%.</div>
+          <div class="dc-status">
+            <span class="dc-badge" style="background:rgba(255,181,71,0.15);color:var(--amber)">Update Needed</span>
+            <span style="font-size:12px;color:var(--muted)">87% ATS</span>
+          </div>
+          <div class="dc-progress"><div class="dc-prog-fill" style="width:87%;background:linear-gradient(90deg,var(--amber),var(--green))"></div></div>
+        </div>
+        <div class="dash-card c5" onclick="showPage('leaderboard')">
+          <div class="dc-icon" style="background:rgba(0,207,255,0.12)">🏆</div>
+          <div class="dc-title">Leaderboard</div>
+          <div class="dc-desc">You're #4 in your college. 220 pts to overtake Rahul Kumar.</div>
+          <div class="dc-status">
+            <span class="dc-badge badge-prog">Top 5%</span>
+            <span style="font-size:12px;color:var(--muted)">#4 Rank</span>
+          </div>
+        </div>
+        <div class="dash-card c6" onclick="showPage('social')">
+          <div class="dc-icon" style="background:rgba(255,99,165,0.12)">👥</div>
+          <div class="dc-title">Social Circle</div>
+          <div class="dc-desc">Saloni Somani just shared her Deloitte interview result. 3 new posts.</div>
+          <div class="dc-status">
+            <span class="dc-badge" style="background:rgba(255,99,165,0.15);color:#ff63a5">3 New Posts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-bottom">
+        <div>
+          <div class="section-header">
+            <div class="sh-title">📅 Today's Plan</div>
+            <div class="sh-link">View all →</div>
+          </div>
+          <div class="mini-list">
+            <div class="mini-row">
+              <div class="mini-icon">🎯</div>
+              <div class="mini-text"><strong>Daily Challenge</strong>Complete 1 mock interview session</div>
+              <div class="mini-action" onclick="showPage('interview')">Start →</div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-icon">📖</div>
+              <div class="mini-text"><strong>Word of the Day</strong>"Synergy" — n. combined effort producing greater results</div>
+              <div class="mini-action">✓ Got it</div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-icon">🧮</div>
+              <div class="mini-text"><strong>Aptitude Module</strong>Time & Work — 10 practice questions pending</div>
+              <div class="mini-action" onclick="showPage('mocktest')">Attempt →</div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-icon">📄</div>
+              <div class="mini-text"><strong>CV Update</strong>Add "Stakeholder Management" to boost ATS to 94%</div>
+              <div class="mini-action" onclick="showPage('cvbuilder')">Fix →</div>
+            </div>
+          </div>
+          <div class="challenge-pill" onclick="showPage('mocktest')">
+            <div class="cp-icon">⚡</div>
+            <div>
+              <div class="cp-title">Daily Challenge — Quant Speed Round</div>
+              <div class="cp-desc">10 questions · 1 minute · +150 bonus pts</div>
+            </div>
+            <div class="cp-arrow">→</div>
+          </div>
+        </div>
+        <div>
+          <div class="section-header">
+            <div class="sh-title">🔥 This Week</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px">
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">M</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(0,229,160,0.15);color:var(--green);border:1px solid rgba(0,229,160,0.25)">✓</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">T</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(0,229,160,0.15);color:var(--green);border:1px solid rgba(0,229,160,0.25)">✓</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">W</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(0,229,160,0.15);color:var(--green);border:1px solid rgba(0,229,160,0.25)">✓</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">T</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(0,229,160,0.15);color:var(--green);border:1px solid rgba(0,229,160,0.25)">✓</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">F</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(108,99,255,0.2);color:var(--accent);border:1px solid rgba(108,99,255,0.4)">→</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">S</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(255,255,255,0.04);color:var(--muted2);border:1px solid var(--border)">–</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="font-size:10px;color:var(--muted2)">S</div><div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(255,255,255,0.04);color:var(--muted2);border:1px solid var(--border)">–</div></div>
 </div>
-
-<!-- AUDIT -->
-<div class="section-bg" id="audit">
-  <div class="section-inner">
-    <div class="section-label">01 — Product Audit</div>
-    <h2 class="section-title">UX Gaps Identified</h2>
-    <p class="section-desc">First-hand platform experience revealed three critical friction zones that hurt retention and paid conversion.</p>
-    <div class="audit-grid">
-      <div class="audit-card red">
-        <div class="audit-icon">🧭</div>
-        <div class="tag critical">Critical</div>
-        <h3>Navigation & Structure</h3>
-        <p>No persistent navigation bar creates disorientation. Users can't tell where they are or what to do next — especially first-time visitors from Tier 2/3 cities.</p>
-      </div>
-      <div class="audit-card yellow">
-        <div class="audit-icon">🤖</div>
-        <div class="tag moderate">Moderate</div>
-        <h3>AI Persona Uncanny Valley</h3>
-        <p>Machine-like voice with non-synced animations creates a jarring experience. Reduces trust for users seeking professional mentorship cues.</p>
-      </div>
-      <div class="audit-card green">
-        <div class="audit-icon">📚</div>
-        <div class="tag opportunity">Opportunity</div>
-        <h3>Content Depth Ceiling</h3>
-        <p>Limited subject range and absence of advanced assessments act as blockers for premium conversion. Users "outgrow" the platform before paying.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ROADMAP + MOCKUPS -->
-<div class="section-wrap" id="roadmap">
-  <div class="section-label">02 — Feature Roadmap</div>
-  <h2 class="section-title">Phased Build Strategy</h2>
-  <p class="section-desc">Each feature shown as it would appear inside Pehchaan's actual interface — so you can visualize exactly what we're proposing to build.</p>
-
-  <div class="roadmap-grid">
-    <div class="phase-card p1">
-      <div class="phase-badge">Phase 1</div>
-      <h3>Foundation & Personalization</h3>
-      <div class="phase-timeline">0 – 90 Days</div>
-      <ul class="feature-list">
-        <li><strong>Enhanced Registration</strong> — Capture specialization at onboarding</li>
-        <li><strong>ATS-Focused CV Customization</strong> — High-value for Tier 2/3 students</li>
-        <li><strong>Choice-Format Mentorship</strong> — Lower friction for non-engineering users</li>
-        <li><strong>Humane AI Voice & Lip Sync</strong> — Improve trust and session duration</li>
-        <li><strong>Persistent Navbar & Sidebar</strong> — Clear structure at all times</li>
-      </ul>
-    </div>
-    <div class="phase-card p2">
-      <div class="phase-badge">Phase 2</div>
-      <h3>Engagement & Community</h3>
-      <div class="phase-timeline">3 – 6 Months</div>
-      <ul class="feature-list">
-        <li><strong>Daily Streak & Words of the Day</strong> — Habit-loop mechanics</li>
-        <li><strong>Reading Articles Feed</strong> — Low-effort, high-frequency engagement</li>
-        <li><strong>Social Circle / Community</strong> — Peer-to-peer viral sharing</li>
-        <li><strong>Aptitude & Reasoning Module</strong> — Compete with Prepinsta</li>
-        <li><strong>Coding Playground</strong> — Technical depth for engineering students</li>
-        <li><strong>Leaderboard & Gamification</strong> — Social comparison motivation</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ===== FEATURE MOCKUPS ===== -->
-
-  <!-- 1. Enhanced Registration -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p1">Phase 1 · Feature 1</span>
-    </div>
-    <div class="feature-layout">
-      <div>
-        <h3 class="feature-title">Enhanced Registration & Onboarding</h3>
-        <p class="feature-desc">New users are immediately asked about their specialization, college tier, and goal — enabling the platform to serve personalized modules from day one rather than defaulting to generic content.</p>
-        <br>
-        <p class="feature-desc" style="color: var(--accent2);">✦ Why it matters: Module-segment fit from signup reduces early churn and sets up the premium upsell trigger.</p>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/onboarding</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-        </div>
-        <div class="p-onboard">
-          <div class="p-onboard-header">
-            <h2>Tell us about yourself</h2>
-            <p>We'll personalize your journey based on your answers</p>
-          </div>
-          <div class="p-steps">
-            <div class="p-step-dot done"></div>
-            <div class="p-step-dot active"></div>
-            <div class="p-step-dot"></div>
-          </div>
-          <div class="p-form-grid">
-            <div class="p-field">
-              <label>CURRENT COLLEGE YEAR</label>
-              <select class="p-input" style="appearance:none; cursor:pointer">
-                <option>2nd Year</option>
-                <option>3rd Year</option>
-                <option>Final Year</option>
-              </select>
-            </div>
-            <div class="p-field">
-              <label>COLLEGE TIER</label>
-              <select class="p-input" style="appearance:none; cursor:pointer">
-                <option>Tier 2 College</option>
-                <option>Tier 1 / IIT / NIT</option>
-                <option>Tier 3 College</option>
-              </select>
+<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Weekly Score Progress</div>
+<div style="display:flex;gap:3px;align-items:flex-end;height:48px">
+  <div style="flex:1;height:40%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(108,99,255,0.4));min-height:4px"></div>
+  <div style="flex:1;height:65%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(108,99,255,0.4));min-height:4px"></div>
+  <div style="flex:1;height:50%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(108,99,255,0.4));min-height:4px"></div>
+  <div style="flex:1;height:80%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(108,99,255,0.4));min-height:4px"></div>
+  <div style="flex:1;height:92%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(108,99,255,0.4));min-height:4px"></div>
+  <div style="flex:1;height:4px;border-radius:4px 4px 0 0;background:rgba(255,255,255,0.05)"></div>
+  <div style="flex:1;height:4px;border-radius:4px 4px 0 0;background:rgba(255,255,255,0.05)"></div>
+</div>              
+              
+            
+            
             </div>
           </div>
-          <div class="p-field" style="margin-bottom:16px">
-            <label>YOUR GOAL (select all that apply)</label>
-            <div class="p-chips">
-              <div class="p-chip selected">💼 Campus Placement</div>
-              <div class="p-chip">🚀 Product / Startup</div>
-              <div class="p-chip selected">📄 ATS Resume</div>
-              <div class="p-chip">🎓 Higher Studies</div>
-              <div class="p-chip">💻 MAANG Interview</div>
+          <div style="margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px">
+            <div style="font-size:12px;font-weight:700;font-family:'Syne',sans-serif;margin-bottom:10px">🎯 Upcoming Interviews</div>
+            <div style="font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Deloitte — PM Role</span>
+                <span style="color:var(--amber);font-size:11px">3 days</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Infosys — BA Track</span>
+                <span style="color:var(--green);font-size:11px">Registered ✓</span>
+              </div>
             </div>
           </div>
-          <div class="p-field" style="margin-bottom:20px">
-            <label>SPECIALIZATION</label>
-            <div class="p-chips">
-              <div class="p-chip selected">⚙️ Engineering (CSE)</div>
-              <div class="p-chip">📊 BBA / MBA</div>
-              <div class="p-chip">🎨 Design</div>
-              <div class="p-chip">💰 Finance</div>
-            </div>
-          </div>
-          <button class="p-btn">Continue → Build My Personalized Path</button>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- 2. Persistent Sidebar (Before vs After) -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p1">Phase 1 · Feature 2</span>
-    </div>
-    <div class="feature-layout reverse">
-      <div>
-        <h3 class="feature-title">Persistent Sidebar Navigation</h3>
-        <p class="feature-desc">Currently the dashboard has no fixed navigation — users lose track of where they are. The fix: a compact icon sidebar visible on every page, showing current module, progress, and quick-links to all features.</p>
-        <br>
-        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
-          <span class="tag critical" style="margin:0">Before: No persistent nav</span>
-          <span class="tag opportunity" style="margin:0">After: Always-visible sidebar</span>
-        </div>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/dashboard</div>
-        </div>
-        <div class="p-with-sidebar">
-          <div class="p-sidebar">
-            <div class="p-sidebar-logo">🎯</div>
-            <div class="p-sidebar-icon active" title="Dashboard">🏠</div>
-            <div class="p-sidebar-icon" title="AI Tutor">🤖</div>
-            <div class="p-sidebar-icon" title="Interview Prep">🎤</div>
-            <div class="p-sidebar-icon" title="CV Builder">📄</div>
-            <div class="p-sidebar-icon" title="Leaderboard">🏆</div>
-            <div class="p-sidebar-icon" title="Community">👥</div>
-            <div class="p-sidebar-icon" title="Aptitude">🧮</div>
-            <div style="flex:1"></div>
-            <div class="p-sidebar-icon" title="Profile">⚙️</div>
+    <!-- ════════ AI TUTOR ════════ -->
+    <div id="page-tutor" class="page">
+      <div class="chat-shell">
+        <div class="chat-sidebar">
+          <div class="cs-header">
+            <div class="cs-title">🤖 AI Tutor Modules</div>
+            <input class="cs-search" placeholder="Search topics..." />
           </div>
-          <div class="p-main-content">
-            <div class="p-breadcrumb">Dashboard <span style="color:var(--p-muted)"> / </span> <span>Overview</span></div>
-            <div class="p-welcome">Welcome, Aman! <span>Ace Your Interviews</span></div>
-            <div class="p-subtitle">Select an option and start your journey</div>
-            <div class="p-cards-grid">
-              <div class="p-card">
-                <div class="p-card-header">
-                  <span class="p-card-title">AI Tutor</span>
-                  <span class="p-card-badge badge-progress">in-progress</span>
+          <div class="chat-topics">
+            <div class="topic-item active" onclick="selectTopic(this,'Customer Support')">
+              <div class="topic-icon">🧑‍💼</div>
+              <div class="topic-name">Customer Support</div>
+              <div class="topic-desc">Communication & empathy skills</div>
+              <div class="topic-prog"><div class="topic-prog-fill" style="width:60%"></div></div>
+            </div>
+            <div class="topic-item" onclick="selectTopic(this,'Product Management')">
+              <div class="topic-icon">🚀</div>
+              <div class="topic-name">Product Management</div>
+              <div class="topic-desc">Strategy, roadmaps & PRDs</div>
+              <div class="topic-prog"><div class="topic-prog-fill" style="width:25%"></div></div>
+            </div>
+            <div class="topic-item" onclick="selectTopic(this,'Data Analytics')">
+              <div class="topic-icon">📊</div>
+              <div class="topic-name">Data Analytics</div>
+              <div class="topic-desc">SQL, Excel & dashboards</div>
+              <div class="topic-prog"><div class="topic-prog-fill" style="width:10%"></div></div>
+            </div>
+            <div class="topic-item" onclick="selectTopic(this,'Communication Skills')">
+              <div class="topic-icon">💬</div>
+              <div class="topic-name">Communication Skills</div>
+              <div class="topic-desc">STAR method, storytelling</div>
+              <div class="topic-prog"><div class="topic-prog-fill" style="width:80%"></div></div>
+            </div>
+            <div class="topic-item" onclick="selectTopic(this,'Salary Negotiation')">
+              <div class="topic-icon">💰</div>
+              <div class="topic-name">Salary Negotiation</div>
+              <div class="topic-desc">Scripts & tactics for offers</div>
+              <div class="topic-prog"><div class="topic-prog-fill" style="width:0%"></div></div>
+            </div>
+            <div class="topic-item" onclick="selectTopic(this,'HR Interview Prep')">
+              <div class="topic-icon">🤝</div>
+              <div class="topic-name">HR Interview Prep</div>
+              <div class="topic-desc">Common HR questions & answers</div>
+              <div class="topic-prog"><div class="topic-prog-fill" style="width:45%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-header">
+            <div class="chat-ai-avi">🤖</div>
+            <div>
+              <div class="chat-ai-name">Aryan — AI Career Mentor</div>
+              <div class="chat-ai-status">● Online · Customer Support Module</div>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button class="topbar-btn">📊 Progress</button>
+              <button class="topbar-btn">⚙️</button>
+            </div>
+          </div>
+          <div class="chat-messages" id="chat-msgs">
+            <div class="msg">
+              <div class="msg-avi ai">🤖</div>
+              <div>
+                <div class="msg-bubble">
+                  Hey Aman! 👋 Welcome back to the <strong>Customer Support</strong> module. You're at 60% — great progress!
+                  <div class="highlight">📍 Today's focus: Handling difficult customers using the <strong>HEAT framework</strong> (Hear, Empathize, Apologize, Take action)</div>
+                  <div class="msg-options">
+                    <div class="msg-option" onclick="sendQuick('Teach me HEAT framework')">📖 Learn HEAT Framework</div>
+                    <div class="msg-option" onclick="sendQuick('Give me a practice scenario')">🎭 Practice Scenario</div>
+                    <div class="msg-option" onclick="sendQuick('Quiz me on last lesson')">❓ Quick Quiz</div>
+                  </div>
                 </div>
-                <div class="p-progress-bar"><div class="p-progress-fill" style="width:60%"></div></div>
-                <div class="p-card-desc">Explore skills based on your learning goals</div>
-                <div class="p-card-img">
-                  <div style="text-align:center;padding:8px">
-                    <div style="font-size:24px;margin-bottom:4px">🧑‍💼</div>
-                    <div style="font-size:10px;color:var(--p-muted)">Customer Support</div>
-                    <div style="font-size:10px;color:var(--p-muted)">Sales Representative</div>
+                <div class="msg-time">Just now</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-ai-avi" style="width:32px;height:32px;font-size:14px;flex-shrink:0">AM</div>
+            <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask anything about your career... (Press Enter to send)" onkeydown="handleEnter(event)" oninput="autoResize(this)"></textarea>
+            <button class="chat-send" onclick="sendMessage()">↑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ AI INTERVIEW ════════ -->
+    <div id="page-interview" class="page">
+      <div class="interview-shell">
+        <div class="interview-main">
+          <div class="interview-stage">
+            <div class="interview-live-badge"><div class="live-dot"></div> LIVE SESSION</div>
+            <div class="interview-timer" id="iv-timer">08:42</div>
+            <div class="ai-interviewer">
+              <div class="ai-avatar-wrap">
+                <div class="ai-avatar-circle">👩‍💼</div>
+                <div class="ai-ring"></div>
+                <div class="ai-ring2"></div>
+              </div>
+              <div class="ai-name-tag">Priya Sharma — Senior PM, Flipkart</div>
+              <div class="ai-role">AI Interviewer · Product Management Track</div>
+            </div>
+            <div class="question-bubble" id="iv-question">
+              "Tell me about a time you had to make a product decision with <strong>incomplete data</strong>. How did you approach it and what was the outcome?"
+            </div>
+            <div class="wave-bar-row" id="iv-wave">
+              <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+              <div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div>
+            </div>
+          </div>
+          <div class="interview-controls">
+            <button class="iv-ctrl ghost" onclick="prevQuestion()">← Previous</button>
+            <button class="iv-ctrl ghost" id="iv-rec-btn" onclick="toggleRecording()">🎙️ Start Speaking</button>
+            <button class="iv-ctrl primary" onclick="nextQuestion()">Submit Answer →</button>
+            <button class="iv-ctrl danger" onclick="endSession()">End Session</button>
+          </div>
+        </div>
+        <div class="interview-panel">
+          <div class="panel-card">
+            <div class="pc-title">Live Feedback</div>
+            <div class="score-ring" style="--pct:78">
+              <div class="ring-circle" style="--pct:78">78</div>
+              <div class="ring-info">
+                <strong>Session Score: Good</strong>
+                Based on 3 answers so far
+              </div>
+            </div>
+            <div class="feedback-item"><div class="fi-icon good">✓</div><div>Strong opening — confident tone and clear structure</div></div>
+            <div class="feedback-item"><div class="fi-icon good">✓</div><div>Good use of STAR method in Q2</div></div>
+            <div class="feedback-item"><div class="fi-icon warn">!</div><div>Q3: Add specific metrics to your answer (e.g., "increased conversion by 12%")</div></div>
+          </div>
+          <div class="panel-card">
+            <div class="pc-title">Questions — PM Track</div>
+            <div class="question-list">
+              <div class="ql-item done" onclick="setQuestion(0)">Q1: Tell me about yourself</div>
+              <div class="ql-item done" onclick="setQuestion(1)">Q2: Why Product Management?</div>
+              <div class="ql-item done" onclick="setQuestion(2)">Q3: Strengths & weaknesses</div>
+              <div class="ql-item current" onclick="setQuestion(3)">Q4: Decision with incomplete data</div>
+              <div class="ql-item" onclick="setQuestion(4)">Q5: Most impactful project</div>
+              <div class="ql-item" onclick="setQuestion(5)">Q6: Where do you see yourself in 5 years?</div>
+              <div class="ql-item" onclick="setQuestion(6)">Q7: Salary expectations</div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="pc-title">Answer Tips</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7">
+              Use the <strong style="color:var(--accent)">STAR framework</strong> — Situation, Task, Action, Result.<br><br>
+              Include <strong style="color:var(--green)">specific numbers</strong>: users impacted, % improvement, timeline.<br><br>
+              Mention how you <strong style="color:var(--amber)">collaborated</strong> with cross-functional teams.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ MOCK TEST ════════ -->
+    <div id="page-mocktest" class="page">
+      <div class="test-layout">
+        <div class="test-main">
+          <div class="test-header">
+            <div>
+              <div class="test-title">📝 Quantitative Aptitude — TCS Pattern</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px">Section 1 of 3 · 25 Questions · Negative marking: -0.25</div>
+            </div>
+            <div class="test-timer-box">
+              <span style="font-size:13px;color:var(--muted)">⏱</span>
+              <div class="timer-val" id="test-timer">22:14</div>
+            </div>
+          </div>
+          <div class="q-num" id="q-num">Question 8 of 25</div>
+          <div class="q-text" id="q-text">A train travels 360 km in 4 hours. If it increases its speed by 20%, how long will it take to travel 432 km?</div>
+          <div class="q-options" id="q-options">
+            <div class="q-option" onclick="selectOption(this,'A')">
+              <div class="q-letter">A</div> 3.5 hours
+            </div>
+            <div class="q-option" onclick="selectOption(this,'B')">
+              <div class="q-letter">B</div> 4 hours
+            </div>
+            <div class="q-option selected" onclick="selectOption(this,'C')">
+              <div class="q-letter">C</div> 3 hours
+            </div>
+            <div class="q-option" onclick="selectOption(this,'D')">
+              <div class="q-letter">D</div> 2.5 hours
+            </div>
+          </div>
+          <div style="background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.15);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--muted);margin-bottom:20px">
+            💡 <strong style="color:var(--green)">Hint:</strong> Original speed = 360/4 = 90 km/h. New speed = 90 × 1.2 = 108 km/h. Time = 432/108 = ?
+          </div>
+          <div class="q-nav">
+            <button class="q-nav-btn ghost" onclick="prevQ()">← Previous</button>
+            <div class="q-progress-text" id="q-progress-text">8 answered · 2 skipped · 15 remaining</div>
+            <button class="q-nav-btn primary" onclick="nextQ()">Next Question →</button>
+          </div>
+        </div>
+        <div class="test-sidebar">
+          <div class="ts-card">
+            <div class="ts-title">Question Map</div>
+            <div class="q-grid" id="q-grid">
+            </div>
+          </div>
+          <div class="ts-card">
+            <div class="ts-title">Live Score</div>
+            <div class="score-preview">
+              <div class="sp-val" id="live-score">+22</div>
+              <div class="sp-sub">Current Score</div>
+              <div class="sp-breakdown">
+                <div class="spb-row"><span class="spb-label">Correct</span><span class="spb-val green" id="correct-count">8</span></div>
+                <div class="spb-row"><span class="spb-label">Wrong</span><span class="spb-val red" id="wrong-count">2</span></div>
+                <div class="spb-row"><span class="spb-label">Skipped</span><span class="spb-val" style="color:var(--amber)" id="skip-count">2</span></div>
+                <div class="spb-row"><span class="spb-label">Accuracy</span><span class="spb-val green">80%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ts-card" style="background:rgba(108,99,255,0.06);border-color:rgba(108,99,255,0.2)">
+            <div style="font-size:12px;color:var(--muted);line-height:1.6">
+              <strong style="color:var(--accent);display:block;margin-bottom:6px">⚡ Speed Alert</strong>
+              You're spending avg <strong style="color:var(--amber)">2m 12s</strong> per question. Target is under <strong style="color:var(--green)">1m 30s</strong> for TCS cutoff.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ CV BUILDER ════════ -->
+    <div id="page-cvbuilder" class="page">
+      <div class="cv-layout">
+        <div class="cv-editor">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:20px">📄 ATS-Optimized CV Builder</div>
+
+          <div style="margin-bottom:20px;background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.2);border-radius:12px;padding:16px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+              <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--green) 313.2deg,rgba(255,255,255,0.07) 0);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--green);flex-shrink:0">87%</div>
+              <div><div style="font-size:14px;font-weight:700;color:var(--text)">ATS Score: Strong</div><div style="font-size:12px;color:var(--muted)">Add 2 keywords to reach 94%</div></div>
+              <div style="margin-left:auto;font-size:11px;background:rgba(255,181,71,0.15);color:var(--amber);padding:3px 10px;border-radius:50px;font-weight:600">Needs Update</div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;font-weight:600">Missing Keywords</div>
+            <div class="keyword-row">
+              <span class="kw-tag miss">Stakeholder Management</span>
+              <span class="kw-tag miss">OKRs</span>
+              <span class="kw-tag miss">A/B Testing</span>
+            </div>
+            <div class="ats-tips">
+              <div class="ats-tip"><div class="tip-icon warn">!</div><div>Add "Stakeholder Management" to your Experience section to boost score by +5%</div></div>
+              <div class="ats-tip"><div class="tip-icon warn">!</div><div>Mention "OKRs" in your Skills or Summary section</div></div>
+              <div class="ats-tip"><div class="tip-icon good">✓</div><div>Python, SQL, Agile, Data Analysis — all keywords matched!</div></div>
+            </div>
+          </div>
+
+          <div class="cv-field">
+            <label>Full Name</label>
+            <input class="cv-input" value="Aman Mishra" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="cv-field">
+              <label>Target Role</label>
+              <input class="cv-input" value="Product Manager" />
+            </div>
+            <div class="cv-field">
+              <label>LinkedIn</label>
+              <input class="cv-input" value="linkedin.com/in/aman-mishra" />
+            </div>
+          </div>
+          <div class="cv-field">
+            <label>Job Description (Paste here for ATS match)</label>
+            <textarea class="cv-input" rows="4" style="resize:none">Seeking a Product Manager with experience in data analysis, stakeholder management, agile methodology, OKR planning, and A/B testing to drive product roadmaps...</textarea>
+          </div>
+          <div class="cv-field">
+            <label>Professional Summary</label>
+            <textarea class="cv-input" rows="3" style="resize:none">Final year CSE student at Amity University with 2 internships in product management. Skilled in Python, SQL, and Agile delivery. Seeking PM role in B2C tech.</textarea>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button class="topbar-btn primary" style="flex:1">↓ Download CV</button>
+            <button class="topbar-btn" style="flex:1">📧 Share Link</button>
+          </div>
+        </div>
+
+        <div class="cv-preview">
+          <div class="cv-preview-header">
+            <div class="cv-preview-title">Live Preview</div>
+            <div class="ats-score-pill">
+              <div class="ats-num">87%</div>
+              <div class="ats-label">ATS Score</div>
+            </div>
+          </div>
+          <div class="cv-doc">
+            <div class="cv-doc-name">Aman Mishra</div>
+            <div class="cv-doc-role">Product Manager · Aspiring</div>
+            <div class="cv-doc-contact">
+              <span>📧 aman@email.com</span>
+              <span>📱 +91-9876543210</span>
+              <span>🔗 linkedin.com/in/aman-mishra</span>
+              <span>📍 Noida, UP</span>
+            </div>
+
+            <div class="cv-section-title">Professional Summary</div>
+            <div class="cv-item-desc" style="margin-bottom:14px">Final year CSE student at Amity University with 2 internships in product management. Skilled in Python, SQL, Agile, and Data Analysis. Seeking PM roles in B2C tech companies.</div>
+
+            <div class="cv-section-title">Experience</div>
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div class="cv-item-title">Product Intern — Razorpay</div>
+                <div class="cv-item-date">Jun – Aug</div>
+              </div>
+              <div class="cv-item-sub">FinTech · Payments Team</div>
+              <div class="cv-item-desc">• Led discovery research for 3 new checkout features using SQL analysis on 2M+ transaction records<br>• Collaborated with engineering and design to ship a feature that reduced cart abandonment by 18%<br>• Created PRDs and facilitated sprint planning using Agile methodology</div>
+            </div>
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div class="cv-item-title">Business Analyst Intern — Deloitte</div>
+                <div class="cv-item-date">Jan – Mar</div>
+              </div>
+              <div class="cv-item-sub">Consulting · Digital Transformation</div>
+              <div class="cv-item-desc">• Automated 3 internal reporting dashboards saving 12 hours/week for the analytics team<br>• Assisted in process re-engineering for 2 client engagements across BFSI sector</div>
+            </div>
+
+            <div class="cv-section-title">Skills</div>
+            <div class="cv-skills-wrap">
+              <span class="cv-skill">Python</span>
+              <span class="cv-skill">SQL</span>
+              <span class="cv-skill">Agile / Scrum</span>
+              <span class="cv-skill">Data Analysis</span>
+              <span class="cv-skill">Figma</span>
+              <span class="cv-skill">Product Roadmapping</span>
+              <span class="cv-skill cv-keyword-missing">Stakeholder Mgmt</span>
+              <span class="cv-skill cv-keyword-missing">OKRs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ LEADERBOARD ════════ -->
+    <div id="page-leaderboard" class="page">
+      <div class="lb-hero">
+        <div>
+          <div class="lb-title">🏆 Leaderboard</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px">Weekly rankings reset every Sunday. Keep your streak alive!</div>
+        </div>
+        <div class="lb-filters">
+          <div class="lb-filter active" onclick="setFilter(this,'college')">My College</div>
+          <div class="lb-filter" onclick="setFilter(this,'city')">My City</div>
+          <div class="lb-filter" onclick="setFilter(this,'india')">All India</div>
+        </div>
+      </div>
+
+      <div class="lb-grid">
+        <div>
+          <div class="lb-podium" style="margin-bottom:16px">
+            <div class="podium-title">🎖️ Top 3 This Week</div>
+            <div class="podium-display">
+              <div class="podium-user" style="order:1">
+                <div class="podium-avi second" style="background:linear-gradient(135deg,#667,#889)">SS</div>
+                <div class="podium-block second">
+                  <div class="podium-block" style="background:transparent;border:none;height:auto;padding:0"><div class="rank" style="color:#a8b5c8;font-family:'Syne',sans-serif;font-size:18px;font-weight:800">2</div></div>
+                </div>
+                <div class="podium-name">Saloni<br>Somani</div>
+                <div class="podium-score">2,610 pts</div>
+              </div>
+              <div class="podium-user" style="order:0">
+                <div style="font-size:20px;margin-bottom:4px">👑</div>
+                <div class="podium-avi first" style="background:linear-gradient(135deg,#f7a94b,#ff8c00)">RK</div>
+                <div class="podium-block first">
+                  <div class="podium-block" style="background:transparent;border:none;height:auto;padding:0"><div class="rank" style="color:var(--amber);font-family:'Syne',sans-serif;font-size:18px;font-weight:800">1</div></div>
+                </div>
+                <div class="podium-name">Rahul<br>Kumar</div>
+                <div class="podium-score">3,100 pts</div>
+              </div>
+              <div class="podium-user" style="order:2">
+                <div class="podium-avi third" style="background:linear-gradient(135deg,#cd7c4a,#a0522d)">VK</div>
+                <div class="podium-block third">
+                  <div class="podium-block" style="background:transparent;border:none;height:auto;padding:0"><div class="rank" style="color:#cd7c4a;font-family:'Syne',sans-serif;font-size:18px;font-weight:800">3</div></div>
+                </div>
+                <div class="podium-name">Vikram<br>Khanna</div>
+                <div class="podium-score">2,200 pts</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-list">
+            <div class="lb-row"><span class="lb-rank" style="color:#a8b5c8">🥈</span><div class="lb-avi" style="background:rgba(102,102,119,0.3);color:#bbc">SS</div><div class="lb-info"><div class="lb-uname">Saloni Somani</div><div class="lb-ucollege">Amity Noida · BBA</div></div><div class="lb-pts">2,610<span class="lb-change up">↑3</span></div></div>
+            <div class="lb-row"><span class="lb-rank" style="color:#cd7c4a">🥉</span><div class="lb-avi" style="background:rgba(205,124,74,0.25);color:#cd7c4a">VK</div><div class="lb-info"><div class="lb-uname">Vikram Khanna</div><div class="lb-ucollege">Amity Noida · CSE</div></div><div class="lb-pts">2,200<span class="lb-change up">↑1</span></div></div>
+            <div class="lb-row me"><span class="lb-rank" style="color:var(--accent)">#4</span><div class="lb-avi" style="background:rgba(108,99,255,0.3);color:#9b8fff">AM</div><div class="lb-info"><div class="lb-uname">Aman Mishra <span style="font-size:10px;color:var(--accent);background:rgba(108,99,255,0.15);padding:1px 6px;border-radius:50px">You</span></div><div class="lb-ucollege">Amity Noida · CSE</div></div><div class="lb-pts">1,980<span class="lb-change up">↑2</span></div></div>
+            <div class="lb-row"><span class="lb-rank">#5</span><div class="lb-avi" style="background:rgba(0,229,160,0.2);color:var(--green)">PD</div><div class="lb-info"><div class="lb-uname">Prachi Dubey</div><div class="lb-ucollege">Amity Noida · IT</div></div><div class="lb-pts">1,840<span class="lb-change dn">↓1</span></div></div>
+            <div class="lb-row"><span class="lb-rank">#6</span><div class="lb-avi" style="background:rgba(255,181,71,0.2);color:var(--amber)">AS</div><div class="lb-info"><div class="lb-uname">Arjun Sharma</div><div class="lb-ucollege">Amity Noida · ECE</div></div><div class="lb-pts">1,720<span class="lb-change up">↑4</span></div></div>
+            <div class="lb-row"><span class="lb-rank">#7</span><div class="lb-avi" style="background:rgba(255,92,122,0.2);color:var(--red)">NK</div><div class="lb-info"><div class="lb-uname">Neha Kapoor</div><div class="lb-ucollege">Amity Noida · BBA</div></div><div class="lb-pts">1,590<span class="lb-change dn">↓2</span></div></div>
+          </div>
+        </div>
+
+        <div class="lb-right-col">
+          <div class="my-rank-card">
+            <div class="mr-label">Your Current Rank</div>
+            <div class="mr-rank">#4 <span>/ 340</span></div>
+            <div class="mr-score">1,980 pts this week · +240 from last week</div>
+            <div class="progress-to-next">220 pts to reach #3 (Vikram Khanna)</div>
+            <div class="pbar"><div class="pbar-fill" style="width:75%"></div></div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px">
+            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px">⚡ Earn More Points</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="mini-row" style="cursor:pointer" onclick="showPage('interview')">
+                <div class="mini-icon">🎤</div>
+                <div class="mini-text"><strong>Complete Interview Session</strong>+120 pts</div>
+                <div class="mini-action">Go →</div>
+              </div>
+              <div class="mini-row" style="cursor:pointer" onclick="showPage('mocktest')">
+                <div class="mini-icon">📝</div>
+                <div class="mini-text"><strong>Attempt Mock Test</strong>+80 pts</div>
+                <div class="mini-action">Go →</div>
+              </div>
+              <div class="mini-row" style="cursor:pointer">
+                <div class="mini-icon">🔥</div>
+                <div class="mini-text"><strong>Maintain 7-day streak</strong>+200 bonus</div>
+                <div class="mini-action">3 left</div>
+              </div>
+              <div class="mini-row" style="cursor:pointer" onclick="showPage('social')">
+                <div class="mini-icon">👥</div>
+                <div class="mini-text"><strong>Post in Social Circle</strong>+30 pts</div>
+                <div class="mini-action">Post →</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px">
+            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px">📅 Streak Leaderboard</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="mini-row"><div class="mini-icon">🔥</div><div class="mini-text"><strong>Saloni Somani</strong>22 day streak</div><div style="font-size:11px;color:var(--amber)">22🔥</div></div>
+              <div class="mini-row"><div class="mini-icon">🔥</div><div class="mini-text"><strong>Rahul Kumar</strong>18 day streak</div><div style="font-size:11px;color:var(--amber)">18🔥</div></div>
+              <div class="mini-row" style="border-color:rgba(108,99,255,0.3);background:rgba(108,99,255,0.06)"><div class="mini-icon">🔥</div><div class="mini-text"><strong>Aman Mishra (You)</strong>14 day streak</div><div style="font-size:11px;color:var(--amber)">14🔥</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ SOCIAL CIRCLE ════════ -->
+    <div id="page-social" class="page">
+      <div class="social-layout">
+        <div>
+          <div class="new-post-box">
+            <div class="npb-top">
+              <div class="user-avi" style="width:36px;height:36px;font-size:13px">AM</div>
+              <input class="npb-input" id="post-input" placeholder="Share your win, tip, or question with the community..." />
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+              <span style="font-size:12px;cursor:pointer;padding:5px 12px;border-radius:50px;background:rgba(108,99,255,0.1);color:var(--accent);border:1px solid rgba(108,99,255,0.2)">🏆 Share Result</span>
+              <span style="font-size:12px;cursor:pointer;padding:5px 12px;border-radius:50px;background:rgba(0,229,160,0.08);color:var(--green);border:1px solid rgba(0,229,160,0.15)">💡 Share Tip</span>
+              <span style="font-size:12px;cursor:pointer;padding:5px 12px;border-radius:50px;background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--border)">❓ Ask Question</span>
+            </div>
+            <div class="npb-actions">
+              <button class="npb-btn ghost">Discard</button>
+              <button class="npb-btn primary" onclick="addPost()">Post to Circle →</button>
+            </div>
+          </div>
+
+          <div id="feed-container">
+            <div class="feed-card">
+              <div class="post-header">
+                <div class="post-avi" style="background:linear-gradient(135deg,#667,#889);color:#fff">SS</div>
+                <div class="post-meta">
+                  <div class="post-name">Saloni Somani <span class="post-badge" style="background:rgba(255,181,71,0.15);color:var(--amber)">🏅 Top 10</span></div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+                    <span class="post-time">2 hours ago</span>
+                    <span class="post-streak">🔥 22 day streak</span>
                   </div>
                 </div>
               </div>
-              <div class="p-card">
-                <div class="p-card-header">
-                  <span class="p-card-title">AI Job Role Prep</span>
-                  <span class="p-card-badge badge-new">start now</span>
-                </div>
-                <div class="p-progress-bar"><div class="p-progress-fill" style="width:0%"></div></div>
-                <div class="p-card-desc">Practice with an AI mentor & get real-time feedback</div>
-                <div class="p-card-img" style="background:rgba(91,94,246,0.08);border:1px dashed rgba(91,94,246,0.2)">
-                  <div style="font-size:11px;color:#9093ff">→ Start your first session</div>
+              <div class="post-body">Just cleared my Deloitte final round! 🎉 The mock interviews on Pehchaan were literally a game-changer. I practiced Q3 ("Decision with incomplete data") at least 8 times and nailed it in the actual interview. For anyone preparing — don't skip the STAR format feedback sessions.</div>
+              <div class="post-highlight">
+                <div class="ph-label">📊 Mock Interview Stats</div>
+                <div class="ph-scores">
+                  <div class="ph-score">Overall: <span>94/100</span></div>
+                  <div class="ph-score">Communication: <span>Excellent</span></div>
+                  <div class="ph-score">Technical: <span>Strong</span></div>
+                  <div class="ph-score">Sessions: <span>12</span></div>
                 </div>
               </div>
+              <div class="post-actions">
+                <div class="post-action liked" onclick="toggleLike(this)">❤️ 48 congrats</div>
+                <div class="post-action" onclick="toggleLike(this)">💬 14 comments</div>
+                <div class="post-action">🔗 Share</div>
+                <div class="post-action">🔖 Save</div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 3. ATS CV Builder -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p1">Phase 1 · Feature 3</span>
-    </div>
-    <div class="feature-layout">
-      <div>
-        <h3 class="feature-title">Smart ATS CV Builder</h3>
-        <p class="feature-desc">Goes beyond a basic download. The builder shows a live ATS compatibility score, highlights missing keywords matched to the job description, and suggests edits — critical for Tier 2/3 students hitting a "college-brand ceiling."</p>
-        <br>
-        <p class="feature-desc" style="color: var(--accent3);">✦ Conversion lever: This is the #1 willingness-to-pay trigger for Tier 2 engineering students. Gate advanced keyword matching behind Freemium (₹199/mo).</p>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/cv-builder</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div style="font-size:12px;color:var(--p-muted)">Profile Building <span style="color:var(--p-green)">● explored</span></div>
-        </div>
-        <div class="p-cv-builder">
-          <div class="p-cv-header">
-            <span class="p-cv-title">📄 ATS-Optimized CV Builder</span>
-            <div style="display:flex;gap:8px">
-              <span style="font-size:12px;background:rgba(91,94,246,0.15);color:#9093ff;padding:4px 12px;border-radius:50px">Preview</span>
-              <span style="font-size:12px;background:rgba(34,211,160,0.15);color:var(--p-green);padding:4px 12px;border-radius:50px">↓ Download</span>
-            </div>
-          </div>
-          <div class="p-cv-layout">
-            <div class="p-cv-panel">
-              <h4>Your Details</h4>
-              <div style="display:flex;flex-direction:column;gap:10px">
-                <div class="p-field"><label>FULL NAME</label><input class="p-input" value="Aman Mishra" readonly></div>
-                <div class="p-field"><label>TARGET ROLE</label><input class="p-input" value="Product Manager" readonly></div>
-                <div class="p-field"><label>SKILLS (comma-separated)</label><input class="p-input" value="Python, SQL, Agile..." readonly></div>
-                <div class="p-field"><label>JOB DESCRIPTION (paste)</label>
-                  <textarea class="p-input" rows="3" readonly style="resize:none">Seeking a PM with experience in data analysis, stakeholder management, agile methodology and product roadmapping...</textarea>
+            <div class="feed-card">
+              <div class="post-header">
+                <div class="post-avi" style="background:linear-gradient(135deg,#f7a94b,#ff8c00);color:#fff">RK</div>
+                <div class="post-meta">
+                  <div class="post-name">Rahul Kumar <span class="post-badge" style="background:rgba(108,99,255,0.15);color:var(--accent)">🥇 #1 Rank</span></div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+                    <span class="post-time">5 hours ago</span>
+                    <span class="post-streak">🔥 18 day streak</span>
+                  </div>
                 </div>
+              </div>
+              <div class="post-body">Pro tip for aptitude mocks: always read the question twice before solving. I used to rush and lose 0.25 marks per wrong answer. After practicing the TCS pattern tests here, I improved from 65% to 88% accuracy. The "Speed Alert" feature showed me where I was losing time.</div>
+              <div class="post-actions">
+                <div class="post-action" onclick="toggleLike(this)">👍 36 helpful</div>
+                <div class="post-action">💬 9 comments</div>
+                <div class="post-action">🔗 Share</div>
+                <div class="post-action">🔖 Save</div>
               </div>
             </div>
-            <div class="p-cv-panel">
-              <h4>ATS Analysis</h4>
-              <div class="p-ats-score">
-                <div class="p-ats-ring">87%</div>
-                <div class="p-ats-label">
-                  <strong>ATS Score: Strong</strong>
-                  Your CV matches 87% of the JD keywords
-                </div>
-              </div>
-              <div style="margin-bottom:12px">
-                <div style="font-size:11px;color:var(--p-muted);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">✓ Matched Keywords</div>
-                <div class="p-keyword-list">
-                  <span class="p-keyword">Python</span>
-                  <span class="p-keyword">SQL</span>
-                  <span class="p-keyword">Agile</span>
-                  <span class="p-keyword">Data Analysis</span>
-                  <span class="p-keyword">Roadmapping</span>
-                </div>
-              </div>
-              <div>
-                <div style="font-size:11px;color:#f25a6e;margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">✗ Missing Keywords</div>
-                <div class="p-keyword-list">
-                  <span class="p-keyword missing">Stakeholder Mgmt</span>
-                  <span class="p-keyword missing">OKRs</span>
-                  <span class="p-keyword missing">A/B Testing</span>
-                </div>
-              </div>
-              <div style="margin-top:14px;padding:10px;background:rgba(247,169,75,0.08);border:1px solid rgba(247,169,75,0.2);border-radius:8px;font-size:12px;color:#f7a94b">
-                💡 Add "Stakeholder Management" to Experience section to boost score to 94%
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 4. Humane AI Interviewer -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p1">Phase 1 · Feature 4</span>
-    </div>
-    <div class="feature-layout reverse">
-      <div>
-        <h3 class="feature-title">Humane AI Voice & Lip-Synced Interviewer</h3>
-        <p class="feature-desc">Replace the current robotic TTS voice and static avatar with a warm synthesized voice model and synchronized lip movements. The interviewer feels more like a real person, boosting session length and user trust significantly.</p>
-        <br>
-        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
-          <span class="tag critical" style="margin:0">Before: Robot voice, no sync</span>
-          <span class="tag opportunity" style="margin:0">After: Warm voice, lip-synced</span>
-        </div>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/interview-prep</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div style="font-size:12px;background:rgba(34,211,160,0.15);color:var(--p-green);padding:4px 12px;border-radius:50px;">● Live Session</div>
-        </div>
-        <div class="p-interview">
-          <div class="p-interviewer-scene">
-            <div class="p-avatar">
-              👩‍💼
-              <div class="p-avatar-ring"></div>
-            </div>
-            <div class="p-avatar-name">Priya — Senior PM, Flipkart</div>
-            <div class="p-avatar-role">AI Interviewer · Product Management Track</div>
-            <div class="p-speech-bubble">
-              "Tell me about a time you had to make a product decision with incomplete data. Walk me through your thinking process."
-            </div>
-            <div class="p-wave">
-              <div class="p-wave-bar" style="height:8px"></div>
-              <div class="p-wave-bar" style="height:16px"></div>
-              <div class="p-wave-bar" style="height:20px"></div>
-              <div class="p-wave-bar" style="height:12px"></div>
-              <div class="p-wave-bar" style="height:18px"></div>
-              <div class="p-wave-bar" style="height:10px"></div>
+            <div class="feed-card">
+              <div class="post-header">
+                <div class="post-avi" style="background:linear-gradient(135deg,var(--accent),#9b6fff);color:#fff">AM</div>
+                <div class="post-meta">
+                  <div class="post-name">Aman Mishra <span style="font-size:10px;color:var(--accent)">(You)</span></div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+                    <span class="post-time">Yesterday</span>
+                    <span class="post-streak">🔥 14 day streak</span>
+                  </div>
+                </div>
+              </div>
+              <div class="post-body">Just boosted my CV ATS score from 72% → 87%! The keyword matching tool showed me exactly what the JD was looking for. Missing "Stakeholder Management" and "OKRs" — adding those now. Has anyone found a good way to incorporate OKRs if you haven't worked with them directly?</div>
+              <div class="post-actions">
+                <div class="post-action" onclick="toggleLike(this)">💡 22 helpful</div>
+                <div class="post-action">💬 7 comments</div>
+                <div class="post-action">🔗 Share</div>
+                <div class="post-action">🔖 Save</div>
+              </div>
             </div>
           </div>
-          <div class="p-answer-box">
-            Your answer is being transcribed... <span style="animation: blink 1s infinite; display:inline-block">|</span>
-          </div>
-          <div class="p-controls">
-            <button class="p-ctrl-btn ghost">⏸ Pause</button>
-            <button class="p-ctrl-btn primary">🎙️ Submit Answer</button>
-            <button class="p-ctrl-btn ghost">⏭ Skip</button>
-          </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 5. Choice-Format Q&A -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p1">Phase 1 · Feature 5</span>
-    </div>
-    <div class="feature-layout">
-      <div>
-        <h3 class="feature-title">Choice-Format Mentorship Q&A</h3>
-        <p class="feature-desc">Replace open free-typing with structured MCQ and drag-and-drop response formats. This dramatically lowers cognitive load for Tier 3 users and non-engineering students who struggle to articulate career goals in open-ended fields.</p>
-        <br>
-        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
-          <span class="tag critical" style="margin:0">Before: Free-text responses</span>
-          <span class="tag opportunity" style="margin:0">After: Choice-format input</span>
-        </div>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/ai-tutor</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div class="p-nav-links">
-            <div class="p-nav-link">Candidate</div>
-            <div class="p-nav-link active">AI Tutor</div>
-            <div class="p-nav-link">Talk To Us</div>
-          </div>
-        </div>
-        <div class="p-mcq">
-          <div class="p-progress-row">
-            <span>Question 3 of 8</span>
-            <span style="color:var(--p-green)">37% complete</span>
-          </div>
-          <div class="p-progress-bar" style="margin-bottom:20px"><div class="p-progress-fill" style="width:37%"></div></div>
-          <div class="p-question">Which situation best describes your current career challenge?</div>
-          <div class="p-options">
-            <div class="p-option">
-              <div class="p-option-letter">A</div>
-              I don't know which companies to target or apply to
-            </div>
-            <div class="p-option selected">
-              <div class="p-option-letter">B</div>
-              My resume isn't getting shortlisted despite applying everywhere
-            </div>
-            <div class="p-option">
-              <div class="p-option-letter">C</div>
-              I clear written tests but struggle in interviews
-            </div>
-            <div class="p-option">
-              <div class="p-option-letter">D</div>
-              I don't know how to negotiate my salary offer
-            </div>
-          </div>
-          <button class="p-btn">Continue →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. Daily Streak + WOTD -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p2">Phase 2 · Feature 1</span>
-    </div>
-    <div class="feature-layout reverse">
-      <div>
-        <h3 class="feature-title">Daily Streak & Words of the Day</h3>
-        <p class="feature-desc">Habit-loop mechanics that bring users back every single day. A 7-day visual streak tracker + a contextual vocabulary word (mapped to their career domain) builds compounding familiarity with the platform and increases 30-day conversion probability.</p>
-        <br>
-        <p class="feature-desc" style="color: var(--accent2);">✦ GTM impact: Daily triggers → higher DAU → more premium nudge moments → better conversion.</p>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/streak</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--p-text)">
-            <span style="font-size:16px">🔥</span> 12 day streak
-          </div>
-        </div>
-        <div class="p-streak">
-          <div class="p-streak-card">
-            <div class="p-streak-fire">🔥</div>
+        <div class="social-sidebar">
+          <div class="ss-card">
+            <div class="ss-title">🔥 Trending Topics</div>
             <div>
-              <div class="p-streak-num">12</div>
-              <div class="p-streak-label">Day Streak · Keep it going!</div>
-            </div>
-            <div style="margin-left:auto;text-align:right">
-              <div style="font-size:11px;color:var(--p-muted);margin-bottom:4px">Best streak</div>
-              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--p-text)">21</div>
+              <div class="trending-item"><div class="trending-num">1</div><div>Deloitte PI Round prep tips</div></div>
+              <div class="trending-item"><div class="trending-num">2</div><div>ATS CV mistakes to avoid</div></div>
+              <div class="trending-item"><div class="trending-num">3</div><div>TCS Aptitude 2025 pattern</div></div>
+              <div class="trending-item"><div class="trending-num">4</div><div>STAR method with examples</div></div>
+              <div class="trending-item"><div class="trending-num">5</div><div>Infosys InfyTQ preparation</div></div>
             </div>
           </div>
-          <div class="p-week-grid">
-            <div class="p-day-dot done"><div class="p-day-name">MON</div><div>✓</div></div>
-            <div class="p-day-dot done"><div class="p-day-name">TUE</div><div>✓</div></div>
-            <div class="p-day-dot done"><div class="p-day-name">WED</div><div>✓</div></div>
-            <div class="p-day-dot done"><div class="p-day-name">THU</div><div>✓</div></div>
-            <div class="p-day-dot today"><div class="p-day-name">FRI</div><div>→</div></div>
-            <div class="p-day-dot"><div class="p-day-name">SAT</div><div>–</div></div>
-            <div class="p-day-dot"><div class="p-day-name">SUN</div><div>–</div></div>
+          <div class="ss-card">
+            <div class="ss-title">👥 Active Members</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="mini-row" style="padding:8px 10px"><div class="post-avi" style="background:linear-gradient(135deg,#667,#889);color:#fff;width:30px;height:30px;font-size:11px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">SS</div><div class="mini-text"><strong>Saloni Somani</strong>Online now</div><div style="width:7px;height:7px;border-radius:50%;background:var(--green)"></div></div>
+              <div class="mini-row" style="padding:8px 10px"><div class="post-avi" style="background:linear-gradient(135deg,#f7a94b,#ff8c00);color:#fff;width:30px;height:30px;font-size:11px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">RK</div><div class="mini-text"><strong>Rahul Kumar</strong>Online now</div><div style="width:7px;height:7px;border-radius:50%;background:var(--green)"></div></div>
+              <div class="mini-row" style="padding:8px 10px"><div class="post-avi" style="background:rgba(0,229,160,0.2);color:var(--green);width:30px;height:30px;font-size:11px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">PD</div><div class="mini-text"><strong>Prachi Dubey</strong>2 min ago</div><div style="width:7px;height:7px;border-radius:50%;background:var(--amber)"></div></div>
+            </div>
           </div>
-          <div class="p-wotd">
-            <div class="p-wotd-label">📖 Word of the Day</div>
-            <div class="p-wotd-word">Synergy</div>
-            <div class="p-wotd-pos">noun · Business & Management</div>
-            <div class="p-wotd-def">"The combined effort of two teams produced synergy — achieving results neither could have accomplished independently."</div>
-            <div style="margin-top:12px;display:flex;gap:8px">
-              <span style="font-size:11px;background:rgba(91,94,246,0.15);color:#9093ff;padding:3px 10px;border-radius:50px;cursor:pointer">🔊 Pronounce</span>
-              <span style="font-size:11px;background:rgba(34,211,160,0.12);color:var(--p-green);padding:3px 10px;border-radius:50px;cursor:pointer">✓ I know this</span>
-              <span style="font-size:11px;background:rgba(255,255,255,0.06);color:var(--p-muted);padding:3px 10px;border-radius:50px;cursor:pointer">📌 Save</span>
+          <div class="ss-card" style="background:rgba(108,99,255,0.06);border-color:rgba(108,99,255,0.2)">
+            <div style="text-align:center">
+              <div style="font-size:24px;margin-bottom:8px">🎯</div>
+              <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px">Refer a Friend</div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6">Invite a friend and both get +7 days of premium features free</div>
+              <button class="topbar-btn primary" style="width:100%">Copy Invite Link 🔗</button>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- 7. Leaderboard -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p2">Phase 2 · Feature 2</span>
-    </div>
-    <div class="feature-layout">
-      <div>
-        <h3 class="feature-title">Leaderboard & Gamification</h3>
-        <p class="feature-desc">Score-among-peers visibility triggers social comparison, motivating consistent streaks and module completion. Users can filter by college, city, or specialization — making competition feel relevant and winnable rather than overwhelming.</p>
-        <br>
-        <p class="feature-desc" style="color: var(--accent2);">✦ Viral mechanic: Sharing leaderboard rank to WhatsApp groups drives new signups organically.</p>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/leaderboard</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div style="font-size:13px;color:var(--p-muted)">🏆 <span style="color:var(--p-text);font-weight:600">Score Among Peers</span></div>
-        </div>
-        <div class="p-leaderboard">
-          <div class="p-lb-header">
-            <span class="p-lb-title">🏆 Weekly Leaderboard</span>
-            <div style="display:flex;gap:6px">
-              <span class="p-lb-tab">My College</span>
-              <span style="font-size:12px;color:#9093ff;background:rgba(91,94,246,0.15);padding:4px 12px;border-radius:50px;cursor:pointer">All India</span>
-            </div>
-          </div>
-          <div class="p-lb-rows">
-            <div class="p-lb-row">
-              <span class="p-lb-rank gold">🥇</span>
-              <div class="p-lb-avatar" style="background:rgba(247,169,75,0.2);color:#f7a94b">RK</div>
-              <div style="flex:1"><div class="p-lb-name">Rahul Kumar</div><div class="p-lb-college">VIT Vellore · CSE</div></div>
-              <span class="p-lb-score">2,840 <span class="p-lb-pts">pts</span></span>
-            </div>
-            <div class="p-lb-row">
-              <span class="p-lb-rank silver">🥈</span>
-              <div class="p-lb-avatar" style="background:rgba(160,174,192,0.2);color:#a0aec0">PS</div>
-              <div style="flex:1"><div class="p-lb-name">Priya Sharma</div><div class="p-lb-college">SRM Chennai · IT</div></div>
-              <span class="p-lb-score">2,610 <span class="p-lb-pts">pts</span></span>
-            </div>
-            <div class="p-lb-row me">
-              <span class="p-lb-rank" style="color:#9093ff">#4</span>
-              <div class="p-lb-avatar" style="background:rgba(91,94,246,0.25);color:#9093ff">AM</div>
-              <div style="flex:1"><div class="p-lb-name">Aman Mishra <span style="font-size:11px;color:#9093ff">(You)</span></div><div class="p-lb-college">Amity Noida · CSE</div></div>
-              <span class="p-lb-score">1,980 <span class="p-lb-pts">pts</span></span>
-            </div>
-            <div class="p-lb-row">
-              <span class="p-lb-rank">#5</span>
-              <div class="p-lb-avatar" style="background:rgba(77,217,172,0.2);color:var(--p-green)">SK</div>
-              <div style="flex:1"><div class="p-lb-name">Saloni Somani</div><div class="p-lb-college">KIIT Bhubaneswar · ECE</div></div>
-              <span class="p-lb-score">1,840 <span class="p-lb-pts">pts</span></span>
-            </div>
-          </div>
-          <div style="margin-top:14px;padding:12px;background:rgba(91,94,246,0.08);border:1px solid rgba(91,94,246,0.2);border-radius:8px;font-size:12px;color:#9093ff;text-align:center">
-            🚀 You're 220 pts away from #3 — Complete today's challenge to climb!
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 8. Social Circle -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p2">Phase 2 · Feature 3</span>
-    </div>
-    <div class="feature-layout reverse">
-      <div>
-        <h3 class="feature-title">Social Circle / Community Feed</h3>
-        <p class="feature-desc">Peer-to-peer sharing mechanism that reduces CAC while creating a warm funnel toward premium conversions. Users share interview results, streak badges, and tips. Read-only on free tier — posting unlocks with Freemium.</p>
-        <br>
-        <p class="feature-desc" style="color: var(--accent3);">✦ Monetization: Posting access + Social Circle lock at free tier → Freemium conversion nudge for high-intent users.</p>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/community</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div style="font-size:12px;background:rgba(91,94,246,0.15);color:#9093ff;padding:4px 12px;border-radius:50px">👁 Read-only · Upgrade to post</div>
-        </div>
-        <div class="p-social">
-          <div class="p-feed">
-            <div class="p-post">
-              <div class="p-post-header">
-                <div class="p-user-avatar" style="background:rgba(247,169,75,0.2);color:#f7a94b">RK</div>
-                <div>
-                  <div class="p-user-name">Rahul Kumar</div>
-                  <div class="p-user-meta">VIT Vellore · 2 hours ago · 🔥 18 day streak</div>
-                </div>
-              </div>
-              <div class="p-post-content">Just cracked my Deloitte interview! Used the STAR method from Pehchaan's AI tutor — it actually works. 3 months of prep paid off 🎉</div>
-              <div class="p-post-highlight">📊 Mock Interview Score: 94/100 · Communication: Excellent · Technical: Strong</div>
-              <div class="p-post-actions">
-                <span class="p-post-action">👏 42 congrats</span>
-                <span class="p-post-action">💬 8 comments</span>
-                <span class="p-post-action">🔗 Share</span>
-              </div>
-            </div>
-            <div class="p-post">
-              <div class="p-post-header">
-                <div class="p-user-avatar" style="background:rgba(77,217,172,0.2);color:var(--p-green)">SK</div>
-                <div>
-                  <div class="p-user-name">Sneha Kapoor</div>
-                  <div class="p-user-meta">KIIT Bhubaneswar · 5 hours ago</div>
-                </div>
-              </div>
-              <div class="p-post-content">Pro tip: Paste the job description into the ATS builder and it shows you exactly which keywords you're missing. My score went from 64% → 91% in one session.</div>
-              <div class="p-post-actions">
-                <span class="p-post-action">💡 28 helpful</span>
-                <span class="p-post-action">💬 12 comments</span>
-                <span class="p-post-action">🔗 Share</span>
-              </div>
-            </div>
-            <div style="padding:14px;background:rgba(91,94,246,0.08);border:1px dashed rgba(91,94,246,0.3);border-radius:10px;text-align:center;font-size:13px;color:#9093ff">
-              🔒 Upgrade to Freemium (₹199/mo) to share your progress & tips with the community
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 9. Aptitude Module -->
-  <div class="feature-section">
-    <div class="feature-label">
-      <span class="feature-badge badge-p2">Phase 2 · Feature 4</span>
-    </div>
-    <div class="feature-layout">
-      <div>
-        <h3 class="feature-title">Aptitude & Reasoning Module</h3>
-        <p class="feature-desc">Expands Pehchaan into Quantitative Aptitude, Logical Reasoning, and Verbal Ability — directly competing with Prepinsta and TestBook for campus placement prep. This creates a clear premium-tier unlock reason for engineering students.</p>
-        <br>
-        <p class="feature-desc" style="color: var(--accent2);">✦ Market positioning: Prepinsta charges ₹299–₹499/mo for similar modules. Pehchaan bundles AI mentoring + aptitude at ₹199 — better value proposition.</p>
-      </div>
-      <div class="mockup-frame">
-        <div class="mockup-chrome">
-          <div class="chrome-dots"><div class="chrome-dot r"></div><div class="chrome-dot y"></div><div class="chrome-dot g"></div></div>
-          <div class="chrome-url">app.pehchaan.me/aptitude</div>
-        </div>
-        <div class="p-nav">
-          <div class="p-nav-logo"><div class="p-logo-icon">🎯</div> pehchaan</div>
-          <div style="font-size:12px;background:rgba(247,169,75,0.15);color:#f7a94b;padding:4px 12px;border-radius:50px">⭐ Freemium Feature</div>
-        </div>
-        <div class="p-aptitude">
-          <div class="p-module-grid">
-            <div class="p-module-card active">
-              <div class="p-module-icon">🧮</div>
-              <div class="p-module-name">Quantitative</div>
-              <div class="p-module-count">240 questions</div>
-            </div>
-            <div class="p-module-card">
-              <div class="p-module-icon">🧠</div>
-              <div class="p-module-name">Logical</div>
-              <div class="p-module-count">180 questions</div>
-            </div>
-            <div class="p-module-card">
-              <div class="p-module-icon">📖</div>
-              <div class="p-module-name">Verbal</div>
-              <div class="p-module-count">160 questions</div>
-            </div>
-          </div>
-          <div class="p-mock-test">
-            <div class="p-test-header">
-              <span class="p-test-title">🧮 Quantitative Aptitude — Mock Test #3</span>
-              <span class="p-timer">⏱ 18:42</span>
-            </div>
-            <div style="font-size:13px;color:var(--p-text);margin-bottom:14px;line-height:1.5">
-              A train travels 360 km in 4 hours. What is its speed in m/s?
-            </div>
-            <div class="p-options" style="gap:8px">
-              <div class="p-option" style="padding:10px 14px">
-                <div class="p-option-letter">A</div> 25 m/s
-              </div>
-              <div class="p-option selected" style="padding:10px 14px">
-                <div class="p-option-letter">B</div> 25 m/s
-              </div>
-              <div class="p-option" style="padding:10px 14px">
-                <div class="p-option-letter">C</div> 90 m/s
-              </div>
-              <div class="p-option" style="padding:10px 14px">
-                <div class="p-option-letter">D</div> 100 m/s
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--p-muted)">
-              <span>Question 7 of 25</span>
-              <button class="p-btn" style="width:auto;padding:8px 20px;font-size:13px">Next →</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- PRICING -->
-<div class="section-bg" id="pricing">
-  <div class="section-inner">
-    <div class="section-label">03 — Pricing Model</div>
-    <h2 class="section-title">Revised Freemium Tiers</h2>
-    <p class="section-desc">A three-tier model mapped to user willingness-to-pay, designed to maximize top-of-funnel volume while unlocking premium ARPU.</p>
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-label">Free Tier</div>
-        <div class="pricing-price">₹0 <sub>/ forever</sub></div>
-        <div class="pricing-segment">Target: All users · User Acquisition Engine</div>
-        <ul class="pricing-features">
-          <li>Basic CV Builder</li>
-          <li>Daily Streak & Articles</li>
-          <li>Leaderboard Access</li>
-          <li>Standard Learning Modules</li>
-          <li>Words of the Day</li>
-          <li>Social Circle (read-only)</li>
-        </ul>
-        <button class="pricing-cta">Get Started Free</button>
-      </div>
-      <div class="pricing-card featured">
-        <div class="pricing-label">⭐ Freemium Tier</div>
-        <div class="pricing-price">₹199 <sub>/ month</sub></div>
-        <div class="pricing-segment">Target: Tier 3 · High aspiration, moderate WTP</div>
-        <ul class="pricing-features">
-          <li>Everything in Free</li>
-          <li>Aptitude & Reasoning Mock Tests</li>
-          <li>Coding Mock Tests (limited)</li>
-          <li>Job-specific Interviews (5/month)</li>
-          <li>Resource Library Access</li>
-          <li>Priority Support</li>
-        </ul>
-        <button class="pricing-cta">Start Freemium</button>
-      </div>
-      <div class="pricing-card">
-        <div class="pricing-label">Premium Tier</div>
-        <div class="pricing-price">₹799 <sub>/ month</sub></div>
-        <div class="pricing-segment">Target: Tier 1 & 2 · Competitive, high WTP</div>
-        <ul class="pricing-features">
-          <li>Everything in Freemium</li>
-          <li>Personal AI Mentor (dedicated)</li>
-          <li>AI-Customized ATS Resumes</li>
-          <li>Social Circle (full access + post)</li>
-          <li>Human-like Live Interviewer</li>
-          <li>Unlimited Mock Interviews</li>
-        </ul>
-        <button class="pricing-cta">Go Premium</button>
-      </div>
-    </div>
   </div>
 </div>
-
-<!-- GTM -->
-<div class="section-wrap" id="gtm">
-  <div class="section-label">04 — Go-To-Market</div>
-  <h2 class="section-title">Viral Growth & Behavioral Loops</h2>
-  <p class="section-desc">Community-led growth strategy designed to reduce CAC from paid acquisition to organic peer-sharing.</p>
-  <div class="gtm-grid">
-    <div class="gtm-visual">
-      <h3>The Viral Funnel</h3>
-      <div class="funnel">
-        <div class="funnel-step f1"><span class="step-num">Awareness</span>Peer Share · Daily Articles · Leaderboard</div>
-        <div class="funnel-step f2"><span class="step-num">Activation</span>Free Signup · Daily Streak Start</div>
-        <div class="funnel-step f3"><span class="step-num">Retention</span>Social Circle · Words of the Day Loop</div>
-        <div class="funnel-step f4"><span class="step-num">Upgrade</span>Hit Free Limit → Freemium Nudge</div>
-        <div class="funnel-step f5"><span class="step-num">Revenue</span>Premium: Mentor + ATS CV</div>
-      </div>
-    </div>
-    <div class="gtm-points">
-      <div class="gtm-point">
-        <div class="gtm-icon" style="background:rgba(124,92,252,0.1)">🔁</div>
-        <div>
-          <h4>Social Circle as Viral Loop</h4>
-          <p>Users share progress, leaderboard ranks, and streak badges to peers via WhatsApp and Instagram — targeting ₹200–₹2,000 CAC vs. expensive paid ads.</p>
-        </div>
-      </div>
-      <div class="gtm-point">
-        <div class="gtm-icon" style="background:rgba(77,217,172,0.1)">📅</div>
-        <div>
-          <h4>Daily Habit Architecture</h4>
-          <p>Words of the Day + Reading Articles + Streak Counter build a daily return trigger. Compounding familiarity increases paid conversion probability over a 30-day window.</p>
-        </div>
-      </div>
-      <div class="gtm-point">
-        <div class="gtm-icon" style="background:rgba(247,169,75,0.1)">🏫</div>
-        <div>
-          <h4>College Ambassador Program</h4>
-          <p>Target Tier 2/3 engineering and BBA colleges. One student driving 50 signups at ₹199 = ₹9,950 MRR per campus with near-zero paid media cost.</p>
-        </div>
-      </div>
-      <div class="gtm-point">
-        <div class="gtm-icon" style="background:rgba(242,90,110,0.1)">🎯</div>
-        <div>
-          <h4>Segment-Specific Targeting</h4>
-          <p>Cell B focus (Tier 2 Engineering): ATS Resume + Aptitude modules as the hook. Data drives the roadmap — validate willingness-to-pay before building.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
-<!-- NEXT STEPS -->
-<div class="section-wrap">
-  <div class="section-label">05 — Next Steps</div>
-  <h2 class="section-title">Submission Action Plan</h2>
-  <p class="section-desc">Three concrete deliverables to finalize the case study with evidence-backed product recommendations.</p>
-  <div class="steps-grid">
-    <div class="step-card" data-step="1">
-      <div class="tag opportunity" style="margin-bottom:16px">Priority</div>
-      <h3>Pick Your Priority Segment</h3>
-      <p>Choose one of the six cells to focus on — recommended: Cell B (Tier 2 Engineering) for the strongest overlap between aptitude tests, ATS resumes, and measurable willingness-to-pay signals.</p>
-    </div>
-    <div class="step-card" data-step="2">
-      <div class="tag moderate" style="margin-bottom:16px">Validate</div>
-      <h3>Conduct One User Interview</h3>
-      <p>Speak to one person in the chosen cell. Ask: "Would you pay ₹199/month for a Social Circle feature + ATS Resume Builder?" Use their exact words in the final document.</p>
-    </div>
-    <div class="step-card" data-step="3">
-      <div class="tag critical" style="margin-bottom:16px">Deliver</div>
-      <h3>Draft the 3-Page Document</h3>
-      <p>(1) Segment Fit Assessment using the prioritization matrix, (2) User Journey Map for the chosen segment, (3) Feature Prioritization with effort–impact scoring from this roadmap.</p>
-    </div>
-  </div>
-</div>
+<script>
+// ═══ PAGE NAVIGATION ═══
+const pageTitles = {
+  dashboard: '⚡ Dashboard',
+  tutor: '🤖 AI Tutor',
+  interview: '🎤 Interview Prep',
+  mocktest: '📝 Mock Tests',
+  cvbuilder: '📄 CV Builder',
+  leaderboard: '🏆 Leaderboard',
+  social: '👥 Social Circle'
+};
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">🎯 <span>Pehchaan</span>.me Case Study</div>
-  <p>Consultathon · Aman Mishra · Saloni Somani · 2026</p>
-  <p style="margin-top:20px;font-size:12px;color:var(--muted2)">Built to showcase product recommendations for a competitive case study evaluation.</p>
-</footer>
-
-<style>
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('topbar-title').textContent = pageTitles[id] || id;
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.toLowerCase().includes(id.replace('mocktest','mock').replace('cvbuilder','cv'))) n.classList.add('active');
+  });
+  // manually match nav
+  const map = {dashboard:'Dashboard',tutor:'AI Tutor',interview:'Interview Prep',mocktest:'Mock Tests',cvbuilder:'CV Builder',leaderboard:'Leaderboard',social:'Social Circle'};
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.trim().startsWith(map[id]?.slice(0,6))) n.classList.add('active');
+  });
 }
-</style>
 
+// ═══ CHAT SYSTEM ═══
+const aiResponses = {
+  'teach me heat framework': `Great choice! The **HEAT Framework** is essential for customer support roles. Here's the breakdown:\n\n**H — Hear**: Listen actively without interrupting. Let the customer fully explain.\n**E — Empathize**: Acknowledge their feelings genuinely. "I completely understand how frustrating that must be."\n**A — Apologize**: Take responsibility on behalf of the company.\n**T — Take Action**: Provide a clear solution with a timeline.\n\nWant to practice with a scenario?`,
+  'give me a practice scenario': `Perfect! Here's a realistic scenario:\n\n*"A customer calls saying their order of ₹4,500 has been delivered to the wrong address. They're frustrated and demanding a refund immediately. How do you handle this?"*\n\nTry applying the HEAT framework. What's your first response?`,
+  'quiz me on last lesson': `Let's test your communication skills! Quick quiz:\n\nWhich of these is the BEST opening line when a customer calls with a complaint?\n\n**A.** "Please hold, I'll check what happened"\n**B.** "I'm sorry to hear that. I completely understand your frustration and I'm here to help"\n**C.** "Can you give me your order number first?"\n**D.** "That's not something we usually handle"`,
+  default: `That's a great question, Aman! Let me break that down for you.\n\nBased on your Customer Support module progress, here's what you need to know:\n\nThe key to acing any customer-facing role interview is demonstrating **empathy + problem-solving** balance. Interviewers at companies like Flipkart and Zomato specifically look for STAR-structured answers that show measurable impact.\n\nWould you like me to give you a practice question or explain more?`
+};
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addUserMsg(text);
+  input.value = '';
+  input.style.height = 'auto';
+  setTimeout(() => showTyping(), 300);
+  setTimeout(() => {
+    removeTyping();
+    const key = text.toLowerCase();
+    const response = aiResponses[key] || aiResponses.default;
+    addAIMsg(response);
+  }, 1800);
+}
+
+function sendQuick(text) {
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chat-msgs');
+  msgs.innerHTML += `<div class="msg user"><div class="msg-avi user">AM</div><div><div class="msg-bubble">${text}</div><div class="msg-time" style="text-align:right">Just now</div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addAIMsg(text) {
+  const msgs = document.getElementById('chat-msgs');
+  const formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  msgs.innerHTML += `<div class="msg"><div class="msg-avi ai">🤖</div><div><div class="msg-bubble">${formatted}<div class="msg-options"><div class="msg-option" onclick="sendQuick('Give me a practice scenario')">🎭 Practice Scenario</div><div class="msg-option" onclick="sendQuick('Quiz me on last lesson')">❓ Quiz Me</div></div></div><div class="msg-time">Just now</div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-msgs');
+  msgs.innerHTML += `<div class="msg" id="typing-msg"><div class="msg-avi ai">🤖</div><div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-msg');
+  if (t) t.remove();
+}
+
+function handleEnter(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function selectTopic(el, name) {
+  document.querySelectorAll('.topic-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelector('.chat-ai-status').textContent = '● Online · ' + name + ' Module';
+}
+
+// ═══ INTERVIEW ═══
+const questions = [
+  "Tell me about yourself and why you're interested in Product Management.",
+  "Why do you want to work specifically in Product Management?",
+  "What are your key strengths and one area you're working on improving?",
+  "Tell me about a time you had to make a product decision with <strong>incomplete data</strong>. How did you approach it and what was the outcome?",
+  "Walk me through your most impactful project or experience so far.",
+  "Where do you see yourself in 5 years in the product space?",
+  "What are your salary expectations for this role?"
+];
+let currentQ = 3;
+
+function setQuestion(idx) {
+  currentQ = idx;
+  document.getElementById('iv-question').innerHTML = '"' + questions[idx] + '"';
+  document.querySelectorAll('.ql-item').forEach((el,i) => {
+    el.className = 'ql-item' + (i < idx ? ' done' : i === idx ? ' current' : '');
+  });
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) setQuestion(currentQ + 1);
+}
+
+function prevQuestion() {
+  if (currentQ > 0) setQuestion(currentQ - 1);
+}
+
+let recording = false;
+function toggleRecording() {
+  recording = !recording;
+  const btn = document.getElementById('iv-rec-btn');
+  if (recording) {
+    btn.textContent = '⏹ Stop Recording';
+    btn.style.background = 'rgba(255,92,122,0.2)';
+    btn.style.color = 'var(--red)';
+  } else {
+    btn.textContent = '🎙️ Start Speaking';
+    btn.style.background = '';
+    btn.style.color = '';
+  }
+}
+
+function endSession() {
+  if (confirm('End this interview session? Your score will be saved.')) showPage('dashboard');
+}
+
+// Interview timer
+let ivSecs = 522;
+setInterval(() => {
+  ivSecs--;
+  const m = Math.floor(ivSecs/60).toString().padStart(2,'0');
+  const s = (ivSecs%60).toString().padStart(2,'0');
+  const el = document.getElementById('iv-timer');
+  if (el) el.textContent = m+':'+s;
+  if (ivSecs <= 0) ivSecs = 600;
+}, 1000);
+
+// ═══ MOCK TEST ═══
+let testSecs = 1334;
+setInterval(() => {
+  testSecs--;
+  const m = Math.floor(testSecs/60).toString().padStart(2,'0');
+  const s = (testSecs%60).toString().padStart(2,'0');
+  const el = document.getElementById('test-timer');
+  if (el) el.textContent = m+':'+s;
+  if (testSecs <= 0) testSecs = 2700;
+}, 1000);
+
+// Build question grid
+const grid = document.getElementById('q-grid');
+if (grid) {
+  for (let i=1; i<=25; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'q-dot ' + (i<8 ? 'answered' : i===8 ? 'current' : i===5||i===6 ? 'skipped' : '');
+    dot.textContent = i;
+    dot.onclick = () => selectQDot(i, dot);
+    grid.appendChild(dot);
+  }
+}
+
+function selectQDot(num, el) {
+  document.querySelectorAll('.q-dot').forEach(d => { if (d.classList.contains('current')) d.classList.remove('current'); });
+  el.classList.add('current');
+  document.getElementById('q-num').textContent = 'Question ' + num + ' of 25';
+}
+
+let selectedOpt = null;
+function selectOption(el, letter) {
+  document.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedOpt = letter;
+}
+
+function nextQ() {
+  const opts = document.querySelectorAll('.q-option');
+  opts.forEach(o => { o.classList.remove('selected','correct','wrong'); });
+  if (selectedOpt === 'C') {
+    opts[2].classList.add('correct');
+    setTimeout(() => { opts.forEach(o => o.classList.remove('correct')); selectedOpt = null; }, 1200);
+  }
+  selectedOpt = null;
+}
+
+function prevQ() { selectedOpt = null; document.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected','correct','wrong')); }
+
+// ═══ LEADERBOARD ═══
+function setFilter(el, filter) {
+  document.querySelectorAll('.lb-filter').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ═══ SOCIAL CIRCLE ═══
+function toggleLike(el) {
+  el.classList.toggle('liked');
+}
+
+function addPost() {
+  const input = document.getElementById('post-input');
+  const text = input.value.trim();
+  if (!text) { input.style.borderColor='var(--red)'; setTimeout(()=>input.style.borderColor='',1000); return; }
+  const container = document.getElementById('feed-container');
+  const newPost = document.createElement('div');
+  newPost.className = 'feed-card';
+  newPost.style.animation = 'fadeIn 0.4s ease';
+  newPost.innerHTML = `
+    <div class="post-header">
+      <div class="post-avi" style="background:linear-gradient(135deg,var(--accent),#9b6fff);color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">AM</div>
+      <div class="post-meta">
+        <div class="post-name">Aman Mishra <span style="font-size:10px;color:var(--accent)">(You)</span></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+          <span class="post-time">Just now</span>
+          <span class="post-streak">🔥 14 day streak</span>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">${text}</div>
+    <div class="post-actions">
+      <div class="post-action" onclick="toggleLike(this)">👍 0 likes</div>
+      <div class="post-action">💬 0 comments</div>
+      <div class="post-action">🔗 Share</div>
+    </div>`;
+  container.insertBefore(newPost, container.firstChild);
+  input.value = '';
+}
+</script>
 </body>
 </html>
